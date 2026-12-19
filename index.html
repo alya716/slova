@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2440c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Мои слова">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Мои слова</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6ff,#0e1122);--panel:light-dark(#fff,#191e38);--ink:light-dark(#141833,#eef0ff);--mute:light-dark(#5b6080,#a3a8c8);
+--band:light-dark(#2440c9,#1c2f9c);--onband:#fff;--sun:#ffcf3a;--line:light-dark(#dfe3f5,#2c3358);
+--ok:light-dark(#178a4a,#3ccf7c);--okbg:light-dark(#e3f7eb,#123524);--bad:light-dark(#d52f25,#ff6b61);--badbg:light-dark(#fde8e6,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{background:var(--band);color:var(--onband)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding-top:env(safe-area-inset-top)}
+header .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:14px;padding-bottom:0}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:0 auto 0 0;font-weight:700}
+nav{display:flex;gap:4px;width:100%;overflow-x:auto;margin-top:8px}
+nav button{flex:none;background:none;border:0;color:#fff;opacity:.8;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--sun);color:#141833;font-size:13px;text-align:center}
+main{padding:20px 0 calc(60px + env(safe-area-inset-bottom))}
+.io{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.net{font-size:13px;opacity:.85}
+section[hidden]{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{font-size:14px;color:var(--mute)}
+input,select,textarea{font-size:16px;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+.btn{border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:500;background:var(--band);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.add div{display:grid;gap:4px}
+@media(max-width:560px){.add{grid-template-columns:minmax(0,1fr)}}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.langs div{display:grid;gap:4px;flex:1 1 180px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mute);min-height:32px}
+.list{margin-top:18px;display:grid;gap:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.item .w{font-weight:500;overflow-wrap:anywhere}.item .t{color:var(--mute);overflow-wrap:anywhere}
+.item .act{display:flex;gap:4px;align-items:center}
+.tag{font-size:13px;color:var(--bad);background:var(--badbg);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.icon{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);display:inline-grid;place-items:center;flex:none;padding:0}
+.icon svg{width:22px;height:22px}
+.icon.sm{width:36px;height:36px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.head h2{margin:0;font-size:22px}
+.muted{color:var(--mute);font-size:14px}
+/* game */
+.stage{background:var(--band);border-radius:24px;padding:clamp(18px,4vw,40px);color:#fff;min-height:420px;display:grid;align-content:center;gap:20px}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(18px,4vw,32px);max-width:640px;width:100%;margin:0 auto;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:10px;flex-wrap:wrap}
+.prompt{display:flex;align-items:center;gap:12px;margin:6px 0 22px}
+.prompt .pw{font-size:clamp(30px,7vw,48px);font-weight:700;line-height:1.05;overflow-wrap:anywhere;flex:1}
+.ansrow{display:flex;gap:8px;align-items:center}
+.ansrow input{font-size:20px;min-height:56px;flex:1}
+.go{width:56px;height:56px;border-radius:14px;border:0;background:var(--band);color:#fff;display:grid;place-items:center;flex:none}
+.go svg{width:26px;height:26px}
+.ansrow.bad input{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.ansrow.ok input{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:500}
+.go.ok{background:var(--ok);animation:pulse 1.4s ease-in-out infinite}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.shake,.go.ok{animation:none}}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:480px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:18px;padding:10px 14px;text-align:left;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--band)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:500}
+.opt:disabled{cursor:default}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
+.reveal{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--okbg);color:var(--ok)}
+.reveal b{font-size:20px;overflow-wrap:anywhere}
+.hint{margin-top:16px;padding:14px;border-radius:14px;border:2px dashed var(--sun);background:light-dark(#fff9e3,#2a2410)}
+.hint p{margin:0 0 6px}.hint .src{font-size:13px;color:var(--mute)}.hint .src a{color:inherit}
+.next{display:flex;justify-content:center}
+.empty{text-align:center;max-width:460px;margin:0 auto}
+.empty h2{font-size:28px;margin:0 0 8px}
+.score{display:flex;gap:18px;justify-content:center;font-size:15px;opacity:.9}
+.score b{font-size:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Мои слова</h1>
+    <span class="net" id="net"></span>
+    <nav role="tablist">
+      <button role="tab" id="tab-dict" data-tab="dict">Словарь<span class="n" id="n-all">0</span></button>
+      <button role="tab" id="tab-quiz" data-tab="quiz">Викторина</button>
+      <button role="tab" id="tab-fix" data-tab="fix">Исправление ошибок<span class="n" id="n-err">0</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="v-dict">
+    <div class="panel">
+      <form class="add" id="addForm">
+        <div><label for="inW">Слово</label><input id="inW" autocomplete="off" placeholder="apple"></div>
+        <div><label for="inT">Перевод</label><input id="inT" autocomplete="off" placeholder="яблоко"></div>
+        <button class="btn" type="submit">Добавить</button>
+      </form>
+      <p class="muted" style="margin:8px 0 0">Несколько вариантов перевода пишите через запятую — засчитается любой.</p>
+      <div class="langs">
+        <div><label for="lgW">Язык слов (для озвучки)</label><select id="lgW"></select></div>
+        <div><label for="lgT">Язык перевода</label><select id="lgT"></select></div>
+      </div>
+      <details>
+        <summary>Добавить списком</summary>
+        <p class="muted">Каждая пара с новой строки: <code>слово - перевод</code> (подойдёт и тире, «=», или табуляция).</p>
+        <textarea id="bulk" rows="6" placeholder="cat - кошка&#10;dog - собака"></textarea>
+        <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Добавить все</button>
+      </details>
+      <details>
+        <summary>Перенести слова на другое устройство</summary>
+        <p class="muted">Слова хранятся на этом устройстве. Чтобы перенести их, сохраните файл или скопируйте код и откройте его на другом устройстве: «Импорт» добавит новые слова и обновит уже существующие.</p>
+        <div class="io">
+          <button class="btn" type="button" id="expFile">Сохранить файл</button>
+          <button class="btn ghost" type="button" id="expCopy">Скопировать код</button>
+          <label class="btn ghost" for="impFile" style="display:inline-grid;place-items:center;color:var(--ink)">Открыть файл<input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
+        </div>
+        <textarea id="impText" rows="4" placeholder="Или вставьте скопированный код сюда" style="margin-top:8px"></textarea>
+        <button class="btn ghost" type="button" id="impBtn" style="margin-top:8px">Импортировать код</button>
+      </details>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+  <section id="v-quiz" hidden></section>
+  <section id="v-fix" hidden></section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC = {
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
+};
+const LANGS = [['en-US','Английский'],['en-GB','Английский (брит.)'],['ru-RU','Русский'],['de-DE','Немецкий'],['fr-FR','Французский'],['es-ES','Испанский'],['it-IT','Итальянский'],['pt-BR','Португальский'],['tr-TR','Турецкий'],['zh-CN','Китайский'],['ja-JP','Японский'],['ko-KR','Корейский'],['uk-UA','Украинский'],['pl-PL','Польский'],['ar-SA','Арабский']];
+const langName = c => (LANGS.find(l => l[0] === c) || [, c])[1];
+
+/* ---------- settings (this browser) ---------- */
+let set = { lgW: 'en-US', lgT: 'ru-RU' };
+try { Object.assign(set, JSON.parse(localStorage.getItem('vocab.set') || '{}')); } catch {}
+const saveSet = () => { try { localStorage.setItem('vocab.set', JSON.stringify(set)); } catch {} };
+for (const k of ['lgW', 'lgT']) {
+  $(k).innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
+  $(k).value = set[k];
+  $(k).addEventListener('change', e => { set[k] = e.target.value; saveSet(); });
+}
+
+/* ---------- store: this device (localStorage) ---------- */
+let words = {};           // id -> {w,t,err,miss,created,hints}
+let loaded = true;
+const LS = 'vocab.words';
+const lsSave = () => { try { localStorage.setItem(LS, JSON.stringify(words)); } catch (e) { fail(e); } };
+try { words = JSON.parse(localStorage.getItem(LS) || '{}'); } catch { words = {}; }
+try { navigator.storage?.persist?.(); } catch {}
+const store = {
+  put(id, o) { words[id] = o; lsSave(); renderAll(); },
+  patch(id, o) { if (!words[id]) return; words[id] = { ...words[id], ...o }; lsSave(); renderAll(); },
+  del(id) { delete words[id]; lsSave(); renderAll(); }
+};
+function fail(e) { toast('Не удалось сохранить: ' + (e?.message || e)); }
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3500); }
+const newId = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- capabilities: hints + voice ---------- */
+const netShow = () => { $('net').textContent = navigator.onLine ? '' : 'Без интернета'; };
+addEventListener('online', netShow); addEventListener('offline', netShow); netShow();
+
+function say(text, lang) {
+  const ss = window.speechSynthesis;
+  const voices = ss?.getVoices?.() || [];
+  const pre = lang.slice(0, 2);
+  const v = voices.find(v => v.lang === lang) || voices.find(v => v.lang?.replace('_', '-').startsWith(pre));
+  if (ss && v) {
+    ss.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.voice = v; u.rate = .9;
+    ss.speak(u); return;
+  }
+  if (ss) { ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .9; ss.speak(u); return; }
+  toast('Озвучка недоступна в этом браузере');
+}
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch {}
+
+/* ---------- dictionary ---------- */
+let editing = null;
+const sorted = () => Object.entries(words).sort((a, b) => (b[1].created || 0) - (a[1].created || 0));
+function renderList() {
+  if (editing && words[editing]) return;
+  editing = null;
+  const rows = sorted();
+  $('list').innerHTML = !loaded ? '<p class="muted">Загружаю слова…</p>' : rows.length ? rows.map(([id, x]) => `
+    <div class="item" data-id="${esc(id)}">
+      <div class="w">${esc(x.w)}</div>
+      <div class="t">${esc(x.t)} ${x.err ? '<span class="tag">ошибка</span>' : ''}</div>
+      <div class="act">
+        <button class="icon sm" data-a="say" aria-label="Озвучить">${IC.spk}</button>
+        <button class="icon sm" data-a="edit" aria-label="Изменить">${IC.edit}</button>
+        <button class="icon sm" data-a="del" aria-label="Удалить">${IC.del}</button>
+      </div>
+    </div>`).join('') : '<p class="muted">Пока пусто. Добавьте первое слово выше — например, <b>apple</b> и <b>яблоко</b>.</p>';
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const row = b.closest('.item'), id = row.dataset.id, x = words[id]; if (!x) return;
+  if (b.dataset.a === 'say') say(x.w, set.lgW);
+  if (b.dataset.a === 'del') store.del(id);
+  if (b.dataset.a === 'edit') {
+    editing = id;
+    row.innerHTML = `<input id="ew" value="${esc(x.w)}" aria-label="Слово"><input id="et" value="${esc(x.t)}" aria-label="Перевод">
+      <div class="act"><button class="btn sm" data-a="save">Сохранить</button><button class="btn sm ghost" data-a="cancel">Отмена</button></div>`;
+    $('ew').focus();
+  }
+  if (b.dataset.a === 'save') {
+    const w = $('ew').value.trim(), t = $('et').value.trim();
+    editing = null;
+    if (w && t && (w !== x.w || t !== x.t)) store.patch(id, { w, t, hints: [] }); else renderList();
+  }
+  if (b.dataset.a === 'cancel') { editing = null; renderList(); }
+});
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const w = $('inW').value.trim(), t = $('inT').value.trim();
+  if (!w || !t) { toast('Нужны и слово, и перевод'); return; }
+  store.put(newId(), { w, t, err: false, miss: 0, created: Date.now(), hints: [] });
+  $('inW').value = ''; $('inT').value = ''; $('inW').focus();
+});
+$('bulkBtn').addEventListener('click', () => {
+  let n = 0;
+  for (const line of $('bulk').value.split('\n')) {
+    const m = line.split(/\t|\s+[-–—=]\s+|\s*=\s*/);
+    if (m.length >= 2 && m[0].trim() && m.slice(1).join(' ').trim()) {
+      store.put(newId(), { w: m[0].trim(), t: m.slice(1).join(' ').trim(), err: false, miss: 0, created: Date.now() + n, hints: [] }); n++;
+    }
+  }
+  toast(n ? `Добавлено слов: ${n}` : 'Не нашла пар «слово - перевод»');
+  if (n) $('bulk').value = '';
+});
+
+/* ---------- quiz ---------- */
+const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[.,!?;:"'«»()\[\]]/g, ' ').replace(/^\s*to\s+/, '').replace(/\s+/g, ' ').trim();
+const alts = s => String(s).split(/[,;\/]/).map(norm).filter(Boolean);
+const first = s => String(s).split(/[,;\/]/)[0].trim();
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const seen = {};
+const fresh = () => ({ id: null, dir: 'wt', kind: 'type', status: 'ask', val: '', wrong: false, picks: [], opts: [], hints: [], hintBusy: false, n: 0, right: 0, missed: 0 });
+let st = { tab: 'quiz', cards: { quiz: fresh(), fix: fresh() } };
+
+function pool(mode) { return Object.keys(words).filter(id => mode === 'fix' ? words[id].err : true); }
+function pick(mode) {
+  const c = st.cards[mode], ids = pool(mode);
+  if (!ids.length) return null;
+  const cand = ids.length > 1 ? ids.filter(i => i !== c.id) : ids;
+  const wsum = cand.map(i => 1 / (1 + (seen[i] || 0)) + (words[i].err ? .5 : 0));
+  let r = Math.random() * wsum.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < cand.length; k++) { r -= wsum[k]; if (r <= 0) return cand[k]; }
+  return cand[cand.length - 1];
+}
+function nextCard(mode) {
+  const c = st.cards[mode], id = pick(mode);
+  Object.assign(c, { id, status: 'ask', val: '', wrong: false, picks: [], hints: [], hintBusy: false, opts: [] });
+  if (!id) return;
+  seen[id] = (seen[id] || 0) + 1;
+  c.n++;
+  const others = [...new Set(Object.keys(words).filter(i => i !== id).map(i => words[i].t).filter(t => norm(t) !== norm(words[id].t)))];
+  if (mode === 'quiz' && c.n % 5 === 0 && others.length >= 1) {
+    c.kind = 'choice'; c.dir = 'wt';
+    c.opts = shuffle([words[id].t, ...shuffle(others).slice(0, 3)]);
+  } else {
+    c.kind = 'type'; c.dir = Math.random() < .5 ? 'wt' : 'tw';
+  }
+}
+function parts(c) {
+  const x = words[c.id];
+  return c.dir === 'wt'
+    ? { q: x.w, a: x.t, ql: set.lgW, al: set.lgT, label: 'Слово → перевод' }
+    : { q: x.t, a: x.w, ql: set.lgT, al: set.lgW, label: 'Перевод → слово' };
+}
+
+function renderGame(mode) {
+  const el = $('v-' + mode), c = st.cards[mode];
+  if (!loaded) { el.innerHTML = '<div class="stage"><p class="empty">Загружаю слова…</p></div>'; return; }
+  if (!c.id || !words[c.id]) nextCard(mode);
+  if (!c.id) {
+    el.innerHTML = `<div class="stage"><div class="empty">${mode === 'fix'
+      ? '<h2>Ошибок нет</h2><p>Сюда попадают слова, в которых вы ошиблись или на которых сдались. Пока всё чисто.</p>'
+      : '<h2>Сначала добавьте слова</h2><p>Викторина собирается из вашего словаря.</p>'}
+      <button class="btn ghost" style="background:#fff;color:#141833;border:0" data-go="dict">Открыть словарь</button></div></div>`;
+    return;
+  }
+  const p = parts(c), done = c.status !== 'ask';
+  const title = mode === 'fix' ? `Исправление ошибок · осталось ${pool('fix').length}` : 'Викторина';
+  let body;
+  if (c.kind === 'choice') {
+    body = `<div class="opts">${c.opts.map((o, i) => {
+      const ok = norm(o) === norm(p.a), cls = c.picks.includes(i) ? (ok ? 'ok' : 'bad') : (c.status === 'gave' && ok ? 'ok' : '');
+      return `<button class="opt ${cls}" data-opt="${i}" ${done ? 'disabled' : ''}>${esc(o)}</button>`;
+    }).join('')}</div>
+    ${done ? `<div class="next" style="margin-top:16px"><button class="go ok" data-next aria-label="Дальше">${IC.check}</button></div>` : ''}`;
+  } else {
+    const cls = c.status === 'ok' ? 'ok' : c.wrong ? 'bad' : '';
+    body = `<form class="ansrow ${cls}" id="f-${mode}">
+      <input id="ans-${mode}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${p.label === 'Слово → перевод' ? 'Перевод…' : 'Слово…'} (${esc(langName(p.al))})" aria-label="Ваш ответ" value="${esc(c.status === 'gave' ? '' : c.val)}" ${done ? 'readonly' : ''}>
+      ${done ? `<button class="go ok" type="button" data-next aria-label="Дальше">${IC.check}</button>` : `<button class="go" type="submit" aria-label="Проверить">${IC.arrow}</button>`}
+    </form>`;
+  }
+  const reveal = done ? `<div class="reveal">${c.status === 'gave' ? 'Правильно:' : 'Верно!'} <b>${esc(p.a)}</b>
+      <button class="icon sm" data-say="a" aria-label="Озвучить ответ" style="margin-left:auto">${IC.spk}</button></div>` : '';
+  const hint = c.hints.length || c.hintBusy ? `<div class="hint">${c.hints.map(h => `<p>${esc(h.text)}</p>${h.src?.length ? `<div class="src">Источники: ${h.src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || new URL(s.url).hostname)}</a>`).join(', ')}</div>` : ''}`).join('')}
+      ${c.hintBusy ? '<p class="muted">Ищу подсказку…</p>' : ''}</div>` : '';
+  el.innerHTML = `<div class="stage">
+    <div class="score"><span>${esc(title)}</span><span>Верно: <b>${c.right}</b></span><span>Ошибок: <b>${c.missed}</b></span></div>
+    <div class="card" id="card-${mode}">
+      <div class="meta"><span>${c.kind === 'choice' ? 'Выберите перевод' : p.label}</span><span>${esc(langName(p.ql))} → ${esc(langName(p.al))}</span></div>
+      <div class="prompt"><span class="pw">${esc(p.q)}</span><button class="icon" data-say="q" aria-label="Озвучить">${IC.spk}</button></div>
+      ${body}${reveal}${hint}
+      ${done ? '' : `<div class="foot">
+        <button class="btn sm ghost" data-more ${c.wrong || c.picks.length ? '' : 'hidden'}>Ещё подсказка</button>
+        <button class="btn sm ghost" data-letter>Первая буква</button>
+        <button class="btn sm ghost" data-give style="margin-left:auto">Сдаться — показать</button></div>`}
+    </div></div>`;
+  if (!done && c.kind === 'type' && st.tab === mode) setTimeout(() => $('ans-' + mode)?.focus({ preventScroll: true }), 0);
+}
+
+function shakeCard(mode) {
+  const el = c => c && (c.classList.remove('shake'), void c.offsetWidth, c.classList.add('shake'));
+  el(document.querySelector(`#v-${mode} .ansrow`) || document.querySelector(`#v-${mode} .opts`));
+}
+function markMistake(mode, c) {
+  const x = words[c.id]; if (!x) return;
+  store.patch(c.id, { err: true, miss: (x.miss || 0) + 1, errAt: Date.now() });
+}
+
+function check(mode) {
+  const c = st.cards[mode], p = parts(c), v = $('ans-' + mode).value;
+  c.val = v;
+  if (!norm(v)) { shakeCard(mode); return; }
+  if (alts(p.a).includes(norm(v)) || norm(v) === norm(p.a)) {
+    const clean = !c.wrong;
+    c.status = 'ok'; c.wrong = false; c.right++;
+    if (mode === 'fix' && clean) store.patch(c.id, { err: false });
+    renderGame(mode);
+    if (mode === 'fix' && clean) toast('Слово убрано из ошибок');
+  } else {
+    if (!c.wrong) { c.missed++; markMistake(mode, c); }
+    else if (mode === 'fix') markMistake(mode, c);
+    c.wrong = true;
+    renderGame(mode); shakeCard(mode);
+    getHint(mode);
+  }
+}
+function choose(mode, i) {
+  const c = st.cards[mode], p = parts(c);
+  if (c.picks.includes(i)) return;
+  c.picks.push(i);
+  if (norm(c.opts[i]) === norm(p.a)) {
+    c.status = 'ok'; c.right++;
+    if (mode === 'fix' && !c.wrong) store.patch(c.id, { err: false });
+    renderGame(mode);
+  } else {
+    if (!c.wrong) { c.missed++; markMistake(mode, c); }
+    c.wrong = true;
+    renderGame(mode); shakeCard(mode);
+  }
+}
+function giveUp(mode) {
+  const c = st.cards[mode];
+  if (!c.wrong) c.missed++;
+  markMistake(mode, c);
+  c.status = 'gave';
+  renderGame(mode);
+}
+
+function maskAnswer(text, ans) {
+  let out = text;
+  for (const a of alts(ans).concat(norm(ans))) {
+    if (!a) continue;
+    const stem = a.length > 5 ? a.slice(0, a.length - 2) : a;
+    const re = new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/е/g, '[её]') + '[\\p{L}]*', 'giu');
+    out = out.replace(re, '•••');
+  }
+  return out;
+}
+const withTimeout = (url, ms = 7000) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t)); };
+const plain = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+const sentences = (t, n) => (t.match(/[^.!?]+[.!?]+/g) || [t]).slice(0, n).join(' ').trim();
+// hint sources, tried in order; each wrong answer shows the next one
+async function wiktionary(word, lang) {
+  const r = await withTimeout('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(word));
+  if (!r.ok) return [];
+  const j = await r.json(), code = lang.slice(0, 2);
+  const out = [];
+  for (const e of j[code] || []) for (const d of e.definitions || []) {
+    const t = plain(d.definition); if (t.length > 3) out.push({ text: `${e.partOfSpeech ? e.partOfSpeech + ': ' : ''}${t}`, src: [{ url: 'https://en.wiktionary.org/wiki/' + encodeURIComponent(word), title: 'Wiktionary' }] });
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+async function wikipedia(word, lang) {
+  const host = `https://${lang.slice(0, 2)}.wikipedia.org`;
+  const r = await withTimeout(host + '/api/rest_v1/page/summary/' + encodeURIComponent(word.replace(/ /g, '_')));
+  if (!r.ok) return [];
+  const j = await r.json();
+  if (j.type === 'disambiguation' || !j.extract) return [];
+  return [{ text: sentences(j.extract, 2), src: [{ url: j.content_urls?.desktop?.page || host, title: 'Википедия' }] }];
+}
+function letterHint(a) { const f = first(a); return { text: `Начинается на «${f[0]}», всего символов: ${f.length}.` }; }
+async function getHint(mode) {
+  const c = st.cards[mode], id = c.id, x = words[id]; if (!x || c.hintBusy) return;
+  const p = parts(c), have = c.hints.length;
+  const cache = (x.hints || []).filter(h => h.dir === c.dir);
+  if (cache.length > have) { c.hints.push(cache[have]); renderGame(mode); return; }
+  if (x.hintsDone?.[c.dir] && cache.length <= have) { if (!c.hints.some(h => h.letter)) c.hints.push({ ...letterHint(p.a), letter: true }); else toast('Подсказки закончились'); renderGame(mode); return; }
+  if (!navigator.onLine) { if (!c.hints.some(h => h.letter)) c.hints.push({ ...letterHint(p.a), letter: true, text: letterHint(p.a).text + ' (без интернета — подсказка попроще)' }); else toast('Без интернета больше подсказок нет'); renderGame(mode); return; }
+  c.hintBusy = true; renderGame(mode);
+  let found = [];
+  const fw = first(x.w), ft = first(x.t);
+  const jobs = [() => wiktionary(fw, set.lgW), () => wikipedia(ft, set.lgT), () => wikipedia(fw, set.lgW)];
+  for (const j of jobs) { try { found.push(...await j()); } catch {} }
+  const seenT = new Set();
+  found = found.map(h => ({ ...h, text: maskAnswer(maskAnswer(h.text, x.w), x.t), dir: c.dir }))
+    .filter(h => h.text.replace(/•••/g, '').trim().length > 8 && !seenT.has(h.text) && seenT.add(h.text));
+  if (words[id]) store.patch(id, { hints: [...(words[id].hints || []).filter(h => h.dir !== c.dir), ...found].slice(-12), hintsDone: { ...(words[id].hintsDone || {}), [c.dir]: true } });
+  if (st.cards[mode].id === id) {
+    c.hintBusy = false;
+    if (found[have]) c.hints.push(found[have]);
+    else if (!c.hints.some(h => h.letter)) c.hints.push({ ...letterHint(p.a), letter: true });
+    renderGame(mode);
+  }
+}
+
+for (const mode of ['quiz', 'fix']) {
+  const el = $('v-' + mode);
+  el.addEventListener('submit', e => { e.preventDefault(); if (st.cards[mode].status === 'ask') check(mode); });
+  el.addEventListener('input', e => { if (e.target.id === 'ans-' + mode) { st.cards[mode].val = e.target.value; snap(); } });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const c = st.cards[mode];
+    if (b.dataset.go) return show(b.dataset.go);
+    if (b.hasAttribute('data-next')) { nextCard(mode); renderGame(mode); return; }
+    if (b.dataset.opt != null) return choose(mode, +b.dataset.opt);
+    if (b.hasAttribute('data-give')) return giveUp(mode);
+    if (b.hasAttribute('data-more')) return getHint(mode);
+    if (b.hasAttribute('data-letter')) { const a = first(parts(c).a); c.hints.push({ text: `Начинается на «${a[0]}», всего символов: ${a.length}.` }); renderGame(mode); return; }
+    if (b.dataset.say) { const p = parts(c); b.dataset.say === 'q' ? say(p.q, p.ql) : say(p.a, p.al); }
+  });
+}
+
+/* ---------- tabs & render ---------- */
+function show(tab) {
+  st.tab = tab;
+  for (const t of ['dict', 'quiz', 'fix']) { $('v-' + t).hidden = t !== tab; $('tab-' + t).setAttribute('aria-selected', t === tab); }
+  if (tab !== 'dict') renderGame(tab);
+  snap();
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); });
+
+function renderAll() {
+  $('n-all').textContent = Object.keys(words).length;
+  $('n-err').textContent = pool('fix').length;
+  renderList();
+  // refresh a game only when it is waiting with no card, so typing is never interrupted
+  for (const m of ['quiz', 'fix']) {
+    const c = st.cards[m];
+    if (st.tab === m && (!c.id || !words[c.id] || $('v-' + m).querySelector('.empty'))) renderGame(m);
+  }
+}
+
+const snap = () => { try { localStorage.setItem('vocab.state', JSON.stringify({ tab: st.tab, cards: st.cards })); } catch {} };
+addEventListener('pagehide', snap); document.addEventListener('visibilitychange', snap);
+function start(d) {
+  if (d?.cards) st = { tab: d.tab || 'quiz', cards: { quiz: { ...fresh(), ...d.cards.quiz, hintBusy: false }, fix: { ...fresh(), ...d.cards.fix, hintBusy: false } } };
+  show(d?.tab || (Object.keys(words).length ? 'quiz' : 'dict'));
+  renderAll();
+}
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('vocab.state') || '{}'); } catch {}
+start(saved);
+
+/* ---------- export / import ---------- */
+const dump = () => JSON.stringify({ app: 'moi-slova', v: 1, words });
+function load(txt) {
+  let j; try { j = JSON.parse(txt.trim()); } catch { toast('Не получилось прочитать код'); return; }
+  const w = j.words || j; let n = 0;
+  for (const [k, v] of Object.entries(w)) if (v && typeof v.w === 'string' && typeof v.t === 'string') { words[k] = { ...(words[k] || {}), ...v }; n++; }
+  lsSave(); renderAll(); toast(n ? `Импортировано слов: ${n}` : 'В коде нет слов');
+}
+$('expCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(dump()); toast('Код скопирован — вставьте его на другом устройстве'); }
+  catch { $('impText').value = dump(); $('impText').select(); toast('Скопируйте код из поля ниже'); }
+});
+$('expFile').addEventListener('click', async () => {
+  const name = 'moi-slova-' + new Date().toLocaleDateString('ru-RU').replace(/\./g, '-') + '.json';
+  const file = new File([dump()], name, { type: 'application/json' });
+  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Мои слова' }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+$('impFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) load(await f.text()); e.target.value = ''; });
+$('impBtn').addEventListener('click', () => { if ($('impText').value.trim()) { load($('impText').value); $('impText').value = ''; } });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
