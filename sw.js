@@ -1,7 +1,8 @@
 // Offline cache for «Мои слова». Bump VERSION after changing any file.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'moi-slova-' + VERSION;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'A1.json', 'A2.json', 'B1.json', 'B2.json', 'C1.json', 'C2.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
