@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Мои слова">
+<meta name="apple-mobile-web-app-title" content="My Words">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
-<title>Мои слова</title>
+<title>My Words</title>
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--card:#fff;--ink:#1f2633;--mute:#7c8597;--line:#e7eaf0;--acc:#1b80b9;--acc2:#8cc4e3;--pill:#eef1f5;
 --ok:#2dbf57;--okt:#1e9a44;--okbg:#e6f7eb;--bad:#ff4d4d;--badt:#e23b3b;--badbg:#ffeaea;--sh:0 2px 12px rgba(25,45,85,.08);--top:#fff;--bd:transparent}
@@ -68,7 +68,7 @@ summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weig
 details[open]{padding-bottom:14px}
 .muted{color:var(--mute);font-size:13.5px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--pill);border-radius:12px;padding:3px;gap:3px}
-.seg.l6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.seg.l6{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg button{border:0;background:none;border-radius:9px;min-height:40px;font-size:14px;font-weight:500;color:var(--mute);padding:0 2px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .score{display:flex;justify-content:center;gap:16px;font-size:13.5px;color:var(--mute);margin:2px 0 10px}
@@ -136,16 +136,16 @@ details[open]{padding-bottom:14px}
 </head>
 <body>
 <div class="top"><div class="in">
-  <button class="tb" id="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <h1 id="title">Мои слова</h1>
-  <button class="tb" id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="tb" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="title">My Words</h1>
+  <button class="tb" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></div>
 
 <main>
   <div class="net" id="net"></div>
 
   <section class="view" id="v-home">
-    <div class="card search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Искать слова" autocomplete="off" aria-label="Искать слова"></div>
+    <div class="card search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search words" autocomplete="off" aria-label="Search words"></div>
     <div class="card res" id="res" hidden></div>
     <div id="homeTasks"></div>
   </section>
@@ -160,52 +160,53 @@ details[open]{padding-bottom:14px}
     <div class="card">
       <form class="form" id="addForm">
         <div class="two">
-          <label>Слово<input id="inW" autocomplete="off" autocapitalize="off" placeholder="apple"></label>
-          <label>Перевод<input id="inT" autocomplete="off" placeholder="яблоко"></label>
+          <label>Word<input id="inW" autocomplete="off" autocapitalize="off" placeholder="apple"></label>
+          <label>Translation<input id="inT" autocomplete="off" placeholder="яблоко"></label>
         </div>
-        <label>Эмодзи (необязательно)<input id="inE" autocomplete="off" placeholder="🍎" maxlength="8"></label>
-        <button class="btn" type="submit">Добавить слово</button>
-        <p class="muted" style="margin:0">Несколько переводов — через запятую, засчитается любой.</p>
+        <label>Emoji (optional)<input id="inE" autocomplete="off" placeholder="🍎" maxlength="8"></label>
+        <button class="btn" type="submit">Add word</button>
+        <p class="muted" style="margin:0">Several translations? Separate them with commas — any one counts.</p>
       </form>
       <details>
-        <summary>📋 Добавить списком</summary>
-        <p class="muted">Каждая пара с новой строки: <code>слово - перевод</code></p>
+        <summary>📋 Add a list</summary>
+        <p class="muted">One pair per line: <code>word - translation</code></p>
         <textarea id="bulk" rows="5" placeholder="cat - кошка&#10;dog - собака"></textarea>
-        <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Добавить все</button>
+        <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Add all</button>
       </details>
     </div>
-    <div class="card search" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="Найти в моём словаре" autocomplete="off" aria-label="Найти в моём словаре"></div>
+    <div class="card search" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="Search my dictionary" autocomplete="off" aria-label="Search my dictionary"></div>
     <div class="card res" id="list"></div>
   </section>
 
   <section class="view" id="v-progress" hidden></section>
 
   <section class="view" id="v-settings" hidden>
-    <div class="sec">Тема</div>
+    <div class="sec">Theme</div>
     <div class="card form"><div class="seg" id="themeSeg">
-      <button type="button" data-v="auto">Как в системе</button><button type="button" data-v="light">Светлая</button><button type="button" data-v="dark">Тёмная</button>
+      <button type="button" data-v="auto">System</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button>
     </div></div>
-    <div class="sec">Слова от приложения</div>
+    <div class="sec">Suggested words</div>
     <div class="card form">
-      <div style="display:grid;gap:4px"><span class="muted" style="font-size:13px">Уровень сложности</span><div class="seg l6" id="lvlSeg" role="group" aria-label="Уровень сложности"></div></div>
-      <label>Новых слов в день (в первый день — 10)<select id="perDay"><option>3</option><option>5</option><option>7</option><option>10</option></select></label>
-      <p class="muted" style="margin:0">A1–A2 — начальный, B1–B2 — средний, C1–C2 — продвинутый.</p>
+      <div style="display:grid;gap:4px"><span class="muted" style="font-size:13px">Difficulty level</span><div class="seg l6" id="lvlSeg" role="group" aria-label="Difficulty level"></div></div>
+      <div style="display:grid;gap:4px"><span class="muted" style="font-size:13px">Show suggested words with</span><div class="seg" id="meanSeg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-v="en">English explanation</button><button type="button" data-v="ru">Russian translation</button></div></div>
+      <label>New words per day (10 on the first day)<select id="perDay"><option>3</option><option>5</option><option>7</option><option>10</option></select></label>
+      <p class="muted" style="margin:0">B1 intermediate, B2 upper-intermediate, C1 advanced, C2 proficient.</p>
     </div>
-    <div class="sec">Мои слова: языки для озвучки</div>
+    <div class="sec">My words: languages (for speech)</div>
     <div class="card form two">
-      <label>Язык слов<select id="lgW"></select></label>
-      <label>Язык перевода<select id="lgT"></select></label>
+      <label>Word language<select id="lgW"></select></label>
+      <label>Translation language<select id="lgT"></select></label>
     </div>
-    <div class="sec">Перенос на другое устройство и резервная копия</div>
+    <div class="sec">Move to another device & backup</div>
     <div class="card form">
-      <p class="muted" style="margin:0">Сохраняются все слова и весь прогресс. «Импорт» на другом устройстве добавит новое и обновит совпадающее.</p>
+      <p class="muted" style="margin:0">Saves all words and progress. Importing on another device adds new items and updates matching ones.</p>
       <div class="btns">
-        <button class="btn" type="button" id="expFile">💾 Сохранить файл</button>
-        <button class="btn gh" type="button" id="expCopy">📋 Скопировать код</button>
-        <label class="btn gh" for="impFile" style="display:inline-grid;place-items:center;color:var(--ink);font-size:15px">📂 Открыть файл<input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
+        <button class="btn" type="button" id="expFile">💾 Save file</button>
+        <button class="btn gh" type="button" id="expCopy">📋 Copy code</button>
+        <label class="btn gh" for="impFile" style="display:inline-grid;place-items:center;color:var(--ink);font-size:15px">📂 Open file<input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></label>
       </div>
-      <textarea id="impText" rows="3" placeholder="Или вставьте скопированный код сюда"></textarea>
-      <button class="btn gh" type="button" id="impBtn">Импортировать код</button>
+      <textarea id="impText" rows="3" placeholder="Or paste the copied code here"></textarea>
+      <button class="btn gh" type="button" id="impBtn">Import code</button>
     </div>
   </section>
 </main>
@@ -223,19 +224,20 @@ const IC = {
   del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
 };
 const SEARCH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
-const LANGS = [['en-US','Английский'],['en-GB','Английский (брит.)'],['ru-RU','Русский'],['de-DE','Немецкий'],['fr-FR','Французский'],['es-ES','Испанский'],['it-IT','Итальянский'],['pt-BR','Португальский'],['tr-TR','Турецкий'],['zh-CN','Китайский'],['ja-JP','Японский'],['ko-KR','Корейский'],['uk-UA','Украинский'],['pl-PL','Польский'],['ar-SA','Арабский']];
+const LANGS = [['en-US','English'],['en-GB','English (UK)'],['ru-RU','Russian'],['de-DE','German'],['fr-FR','French'],['es-ES','Spanish'],['it-IT','Italian'],['pt-BR','Portuguese'],['tr-TR','Turkish'],['zh-CN','Chinese'],['ja-JP','Japanese'],['ko-KR','Korean'],['uk-UA','Ukrainian'],['pl-PL','Polish'],['ar-SA','Arabic']];
 const langName = c => (LANGS.find(l => l[0] === c) || [, c])[1];
-const LEVELS = ['A1','A2','B1','B2','C1','C2'];
-const LVCOL = { A1:'#2dbf57', A2:'#2dbf57', B1:'#d9a900', B2:'#d9a900', C1:'#ff4d4d', C2:'#ff4d4d' };
+const LEVELS = ['B1','B2','C1','C2'];
+const LVCOL = { B1:'#2dbf57', B2:'#d9a900', C1:'#ff7a00', C2:'#ff4d4d' };
 const load = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(k) || '{}') }; } catch { return { ...d }; } };
 let tt;
 function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); }
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('Не удалось сохранить: память переполнена'); } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('Could not save: storage is full'); } };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
 
 /* ---------- settings ---------- */
-let set = load('vocab.set', { lgW: 'en-US', lgT: 'ru-RU', theme: 'auto', perDay: 5 });
+let set = load('vocab.set', { lgW: 'en-US', lgT: 'ru-RU', theme: 'auto', perDay: 5, meaning: 'en' });
+const EN = () => set.meaning !== 'ru';
 const saveSet = () => save('vocab.set', set);
 function applyTheme() {
   const r = document.documentElement;
@@ -251,6 +253,9 @@ for (const k of ['lgW', 'lgT']) {
   $(k).value = set[k];
   $(k).addEventListener('change', e => { set[k] = e.target.value; saveSet(); });
 }
+function renderMeanSeg() { for (const b of $('meanSeg').children) b.setAttribute('aria-pressed', b.dataset.v === (EN() ? 'en' : 'ru')); }
+$('meanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set.meaning = b.dataset.v; saveSet(); renderMeanSeg(); for (const m of ['app-quiz', 'app-fix']) st.cards[m].id = null; });
+renderMeanSeg();
 $('perDay').value = String(set.perDay);
 $('perDay').addEventListener('change', e => { set.perDay = +e.target.value; saveSet(); });
 
@@ -261,8 +266,11 @@ try { navigator.storage?.persist?.(); } catch {}
 const newId = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 /* ---------- words from the app ---------- */
-let app = load('vocab.app', { level: 'A1', lastDay: '', quota: 0, words: {} });  // words: key -> {w,t,e,ex,exT,lvl,s,at,err,miss,ok,hints,hintsDone}
+let app = load('vocab.app', { level: 'B1', lastDay: '', quota: 0, words: {} });  // words: key -> {w,t,e,ex,exT,lvl,s,at,err,miss,ok,hints,hintsDone}
 const saveApp = () => save('vocab.app', app);
+if (!LEVELS.includes(app.level)) app.level = 'B1';
+for (const [k, v] of Object.entries(app.words)) if (!LEVELS.includes(v.lvl)) delete app.words[k];
+saveApp();
 function rollDay() {
   const d = today();
   if (!app.lastDay) { app.quota = 10; app.lastDay = d; }
@@ -270,10 +278,15 @@ function rollDay() {
   saveApp();
 }
 rollDay();
+if (!set.hintsEn) {
+  for (const o of [words, app.words]) for (const v of Object.values(o)) { v.hints = []; v.hintsDone = {}; }
+  set.hintsEn = true; saveSet(); saveWords(); saveApp();
+}
 const LISTS = {};
 async function loadLevel(l) {
   if (LISTS[l]) return LISTS[l];
-  try { const r = await fetch(l + '.json'); LISTS[l] = (await r.json()).map(a => ({ w: a[0], t: a[1], e: a[2], ex: a[3], exT: a[4], lvl: l })); }
+  try { const r = await fetch(l + '.json'); LISTS[l] = (await r.json()).map(a => ({ w: a[0], t: a[1], e: a[2], ex: a[3], exT: a[4], d: a[5] || '', lvl: l }));
+    let ch = false; for (const e of LISTS[l]) { const v = app.words[akey(e.w)]; if (v && v.d !== e.d) { v.d = e.d; ch = true; } } if (ch) saveApp(); }
   catch { return null; }
   return LISTS[l];
 }
@@ -283,19 +296,20 @@ const akey = w => w.toLowerCase();
 const deckOf = mode => mode.split('-')[0];
 function items(deck) {
   if (deck === 'my') return words;
-  const o = {}; for (const [k, v] of Object.entries(app.words)) if (v.s === 'learn') o[k] = v; return o;
+  const o = {}; for (const [k, v] of Object.entries(app.words)) if (v.s === 'learn') o[k] = EN() ? { ...v, t: v.d || v.t, exT: '' } : v; return o;
 }
 function patch(deck, id, o) {
   if (deck === 'my') { if (!words[id]) return; words[id] = { ...words[id], ...o }; saveWords(); }
   else { if (!app.words[id]) return; app.words[id] = { ...app.words[id], ...o }; saveApp(); }
   refresh();
 }
-const langsOf = deck => deck === 'my' ? [set.lgW, set.lgT] : ['en-US', 'ru-RU'];
+const langsOf = deck => deck === 'my' ? [set.lgW, set.lgT] : ['en-US', EN() ? 'en-US' : 'ru-RU'];
+const defMode = mode => deckOf(mode) === 'app' && EN();
 
 /* ---------- speech ---------- */
 function say(text, lang) {
   const ss = window.speechSynthesis;
-  if (!ss) { toast('Озвучка недоступна в этом браузере'); return; }
+  if (!ss) { toast('Speech is not available in this browser'); return; }
   const voices = ss.getVoices() || [];
   const v = voices.find(v => v.lang === lang) || voices.find(v => v.lang?.replace('_', '-').startsWith(lang.slice(0, 2)));
   ss.cancel();
@@ -304,7 +318,7 @@ function say(text, lang) {
   ss.speak(u);
 }
 try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch {}
-const netShow = () => { $('net').textContent = navigator.onLine ? '' : '📴 Без интернета — всё работает, кроме новых подсказок из словарей'; };
+const netShow = () => { $('net').textContent = navigator.onLine ? '' : '📴 Offline — everything works except new dictionary hints'; };
 addEventListener('online', netShow); addEventListener('offline', netShow); netShow();
 
 /* ---------- text helpers ---------- */
@@ -344,7 +358,7 @@ function pick(mode) {
 function distractors(mode, id) {
   const deck = deckOf(mode), it = items(deck), x = it[id];
   let src = Object.keys(it).filter(i => i !== id).map(i => it[i].t);
-  if (deck === 'app') src = src.concat((LISTS[x.lvl] || LISTS[app.level] || []).map(e => e.t));
+  if (deck === 'app') src = src.concat((LISTS[x.lvl] || LISTS[app.level] || []).map(e => EN() ? e.d : e.t).filter(Boolean));
   return shuffle([...new Set(src.filter(t => norm(t) !== norm(x.t)))]).slice(0, 3);
 }
 function nextCard(mode) {
@@ -358,24 +372,24 @@ function nextCard(mode) {
     c.kind = deckOf(mode) === 'app' && Math.random() < .5 ? 'listen' : 'choice';
     c.dir = 'wt';
     c.opts = shuffle([items(deckOf(mode))[id].t, ...d]);
-  } else { c.kind = 'type'; c.dir = Math.random() < .5 ? 'wt' : 'tw'; }
+  } else { c.kind = 'type'; c.dir = defMode(mode) || Math.random() < .5 ? 'tw' : 'wt'; }
   snap();
 }
 function parts(mode, c) {
   const x = items(deckOf(mode))[c.id], [lw, lt] = langsOf(deckOf(mode));
   return c.dir === 'wt' ? { q: x.w, a: x.t, ql: lw, al: lt, x } : { q: x.t, a: x.w, ql: lt, al: lw, x };
 }
-const TITLES = { 'my-quiz': '✍️ Мои слова', 'my-fix': '🔁 Мои ошибки', 'app-quiz': '🎯 Изучение слов', 'app-fix': '🩹 Ошибки в изучаемых' };
+const TITLES = { 'my-quiz': '✍️ My words', 'my-fix': '🔁 My mistakes', 'app-quiz': '🎯 Learning', 'app-fix': '🩹 Learning mistakes' };
 
 function renderGame(mode) {
   const el = $('v-' + mode), c = st.cards[mode], it = items(deckOf(mode));
   if (!c.id || !it[c.id]) nextCard(mode);
   if (!c.id) {
     const msg = {
-      'my-quiz': ['📝', 'Сначала добавьте свои слова', 'Викторина собирается из вашего словаря.', 'dict', 'Открыть словарь'],
-      'my-fix': ['🎉', 'Ошибок нет', 'Сюда попадают ваши слова, в которых вы ошиблись или сдались.', 'my-quiz', 'К викторине'],
-      'app-quiz': ['📚', 'Пока нечего учить', 'Выберите слова в «Новом наборе слов».', 'new', 'Выбрать слова'],
-      'app-fix': ['🎉', 'Ошибок нет', 'Сюда попадают изучаемые слова, в которых вы ошиблись или сдались.', 'app-quiz', 'К изучению']
+      'my-quiz': ['📝', 'Add your words first', 'The quiz is built from your dictionary.', 'dict', 'Open dictionary'],
+      'my-fix': ['🎉', 'No mistakes', 'Your words go here when you make a mistake or give up.', 'my-quiz', 'Go to quiz'],
+      'app-quiz': ['📚', 'Nothing to learn yet', 'Pick words in “New word set”.', 'new', 'Pick words'],
+      'app-fix': ['🎉', 'No mistakes', 'Learning words go here when you make a mistake or give up.', 'app-quiz', 'Go to learning']
     }[mode];
     el.innerHTML = `<div class="card empty"><div class="big">${msg[0]}</div><h2>${msg[1]}</h2><p class="muted">${msg[2]}</p><button class="btn" data-go="${msg[3]}">${msg[4]}</button></div>`;
     return;
@@ -383,31 +397,31 @@ function renderGame(mode) {
   const p = parts(mode, c), x = p.x, done = c.status !== 'ask', fix = mode.endsWith('fix');
   let head, body;
   if (c.kind === 'listen' && !done) {
-    head = `<div class="listen"><button class="ib" data-say="q" aria-label="Прослушать слово">${IC.spk}</button></div><div class="sub">Прослушай слово · выбери перевод</div>`;
+    head = `<div class="listen"><button class="ib" data-say="q" aria-label="Listen to the word">${IC.spk}</button></div><div class="sub">Listen to the word · choose the meaning</div>`;
   } else {
-    head = `<div class="qw">${x.e && c.dir === 'wt' ? `<span class="em">${esc(x.e)}</span>` : ''}<span class="wd">${esc(p.q)}</span><button class="ib" data-say="q" aria-label="Озвучить">${IC.spk}</button></div>
-      <div class="sub">${c.kind === 'type' ? (c.dir === 'wt' ? 'Напечатай перевод' : 'Напечатай слово') + ' · ' + esc(langName(p.al)) : 'Выбери перевод'}</div>`;
+    head = `<div class="qw">${x.e && c.dir === 'wt' ? `<span class="em">${esc(x.e)}</span>` : ''}${defMode(mode) && c.dir === 'tw' ? `<span class="em">${esc(x.e || '')}</span><span class="wd" style="font-size:19px;font-weight:500">${esc(maskAnswer(p.q, x.w))}</span>` : `<span class="wd">${esc(p.q)}</span>`}<button class="ib" data-say="q" aria-label="Play">${IC.spk}</button></div>
+      <div class="sub">${c.kind === 'type' ? (c.dir === 'wt' ? 'Type the translation' : 'Type the word') + (defMode(mode) ? '' : ' · ' + esc(langName(p.al))) : 'Choose the meaning'}</div>`;
   }
   if (c.kind !== 'type') {
     body = `<div class="opts">${c.opts.map((o, i) => {
       const ok = norm(o) === norm(p.a), cls = c.picks.includes(i) ? (ok ? 'ok' : 'bad') : (c.status === 'gave' && ok ? 'ok' : '');
       return `<button class="opt ${cls}" data-opt="${i}" ${done ? 'disabled' : ''}><i>${cls === 'ok' ? '✓' : cls === 'bad' ? '✕' : ''}</i><span>${esc(o)}</span></button>`;
     }).join('')}</div>
-    ${done ? `<div class="nextw"><button class="go ok" data-next aria-label="Дальше">${IC.check}</button></div>` : ''}`;
+    ${done ? `<div class="nextw"><button class="go ok" data-next aria-label="Next">${IC.check}</button></div>` : ''}`;
   } else {
-    const cls = c.status === 'ok' ? 'ok' : c.wrong ? 'bad' : '';
+    const cls = c.status === 'ok' ? 'ok' : c.wrong && !done ? 'bad' : '';
     body = `<form class="ans ${cls}">
-      <input id="ans-${mode}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${c.dir === 'wt' ? 'Перевод' : 'Слово'}" aria-label="Ваш ответ" value="${esc(c.status === 'gave' ? '' : c.val)}" ${done ? 'readonly' : ''}>
-      ${done ? `<button class="go ok" type="button" data-next aria-label="Дальше">${IC.check}</button>` : `<button class="go" type="submit" aria-label="Проверить">${IC.arrow}</button>`}
+      <input id="ans-${mode}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${c.dir === 'wt' ? 'Translation' : 'Word'}" aria-label="Your answer" value="${esc(c.status === 'gave' ? '' : c.val)}" ${done ? 'readonly' : ''}>
+      ${done ? `<button class="go ok" type="button" data-next aria-label="Next">${IC.check}</button>` : `<button class="go" type="submit" aria-label="Check">${IC.arrow}</button>`}
     </form>`;
   }
-  const exHtml = x.ex ? `<div class="ex">${markWord(x.ex, x.w)}<i>${esc(x.exT || '')}</i></div>` : '';
-  const reveal = done ? `<div class="rev"><div class="a">${c.status === 'gave' ? '🙈' : '🎉'} <span>${esc(c.kind === 'listen' ? x.w + ' — ' + x.t : p.a)}</span><button class="ib" data-say="a" aria-label="Озвучить ответ">${IC.spk}</button></div>${exHtml}</div>` : '';
-  const hint = c.hints.length || c.hintBusy ? `<div class="hint">${c.hints.map(h => `<p>💡 ${esc(h.text)}</p>${h.src?.length ? `<p class="src">Источник: ${h.src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>` : ''}`).join('')}
-      ${c.hintBusy ? '<p class="muted">Ищу подсказку…</p>' : ''}</div>` : '';
-  el.innerHTML = `<div class="score"><span>${fix ? 'Осталось: ' + pool(mode).length + ' · ' : ''}✅ ${c.right}</span><span>❌ ${c.missed}</span></div>
+  const exHtml = (defMode(mode) && c.dir === 'tw' ? `<div class="ex" style="color:var(--ink)">${esc(x.t)}</div>` : '') + (x.ex ? `<div class="ex">${markWord(x.ex, x.w)}<i>${esc(x.exT || '')}</i></div>` : '');
+  const reveal = done ? `<div class="rev"><div class="a">${c.status === 'gave' ? '🙈' : '🎉'} <span>${esc(c.kind === 'listen' ? x.w + ' — ' + x.t : p.a)}</span><button class="ib" data-say="a" aria-label="Play answer">${IC.spk}</button></div>${exHtml}</div>` : '';
+  const hint = c.hints.length || c.hintBusy ? `<div class="hint">${c.hints.map(h => `<p>💡 ${esc(h.text)}</p>${h.src?.length ? `<p class="src">Source: ${h.src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>` : ''}`).join('')}
+      ${c.hintBusy ? '<p class="muted">Looking for a hint…</p>' : ''}</div>` : '';
+  el.innerHTML = `<div class="score"><span>${fix ? 'Left: ' + pool(mode).length + ' · ' : ''}✅ ${c.right}</span><span>❌ ${c.missed}</span></div>
     <div class="card q">${head}${body}${reveal}${hint}
-      ${done ? '' : `<div class="foot">${c.kind === 'type' ? '<button class="lnk g" data-hint>💡 Подсказка</button>' : ''}<button class="lnk r" data-give>Сдаться</button></div>`}
+      ${done ? '' : `<div class="foot">${c.kind === 'type' ? '<button class="lnk g" data-hint>💡 Hint</button>' : ''}<button class="lnk r" data-give>Give up</button></div>`}
     </div>`;
   if (!done && c.kind === 'type' && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('ans-' + mode)?.focus({ preventScroll: true }), 0);
 }
@@ -422,7 +436,7 @@ function markRight(mode, c) {
   const o = { ok: (x.ok || 0) + (c.wrong ? 0 : 1) };
   if (mode.endsWith('fix') && !c.wrong) o.err = false;
   patch(deckOf(mode), c.id, o);
-  if (mode.endsWith('fix') && !c.wrong) toast('👍 Слово убрано из ошибок');
+  if (mode.endsWith('fix') && !c.wrong) toast('👍 Removed from mistakes');
 }
 function check(mode) {
   const c = st.cards[mode], p = parts(mode, c), v = $('ans-' + mode).value;
@@ -479,29 +493,33 @@ async function wikipedia(word, lang) {
   if (!r.ok) return [];
   const j = await r.json();
   if (j.type === 'disambiguation' || !j.extract) return [];
-  return [{ text: sentences(j.extract, 2), src: [{ url: j.content_urls?.desktop?.page || host, title: 'Википедия' }] }];
+  return [{ text: sentences(j.extract, 2), src: [{ url: j.content_urls?.desktop?.page || host, title: 'Wikipedia' }] }];
 }
 function localHints(mode, c) {
   const x = items(deckOf(mode))[c.id], out = [];
-  if (x.ex) out.push({ text: 'Пример: ' + maskAnswer(maskAnswer(c.dir === 'wt' ? (x.exT || x.ex) : x.ex, x.w), x.t) });
+  if (x.ex) out.push({ text: 'Example: ' + maskAnswer(maskAnswer(x.ex, x.w), x.t) });
   return out.concat((x.hints || []).filter(h => h.dir === c.dir));
 }
 function letterHint(mode, c) {
   const f = first(parts(mode, c).a); c.letter = true;
-  c.hints.push({ text: `Начинается на «${f[0]}», всего символов: ${f.length}.` });
+  c.hints.push({ text: `Starts with “${f[0]}”, ${f.length} letters in total.` });
 }
 async function getHint(mode) {
   const c = st.cards[mode], deck = deckOf(mode), id = c.id, x = items(deck)[id]; if (!x || c.hintBusy) return;
   let loc = localHints(mode, c);
   if (c.hi < loc.length) { c.hints.push(loc[c.hi++]); renderGame(mode); return; }
   if (!navigator.onLine || x.hintsDone?.[c.dir]) {
-    if (!c.letter) letterHint(mode, c); else toast(navigator.onLine ? 'Подсказки закончились 🙂' : 'Без интернета больше подсказок нет');
+    if (!c.letter) letterHint(mode, c); else toast(navigator.onLine ? 'No more hints 🙂' : 'No more hints while offline');
     renderGame(mode); return;
   }
   c.hintBusy = true; renderGame(mode);
   const [lw, lt] = langsOf(deck), fw = first(x.w), ft = first(x.t);
   let found = [];
-  for (const j of [() => wiktionary(fw, lw), () => wikipedia(ft, lt), () => wikipedia(fw, lw)]) { try { found.push(...await j()); } catch {} }
+  const jobs = [() => wiktionary(fw, lw)];
+  if (!defMode(mode) && lt.slice(0, 2) !== 'en') jobs.push(() => wiktionary(ft, lt));
+  if (lw.startsWith('en')) jobs.push(() => wikipedia(fw, 'en'));
+  else if (lt.startsWith('en') && !defMode(mode)) jobs.push(() => wikipedia(ft, 'en'));
+  for (const j of jobs) { try { found.push(...await j()); } catch {} }
   const seenT = new Set();
   found = found.map(h => ({ ...h, text: maskAnswer(maskAnswer(h.text, x.w), x.t), dir: c.dir }))
     .filter(h => h.text.replace(/•••/g, '').trim().length > 8 && !seenT.has(h.text) && seenT.add(h.text));
@@ -542,42 +560,42 @@ async function candidate() {
 async function renderNew() {
   const el = $('v-new');
   const learning = Object.values(app.words).filter(v => v.s === 'learn').length;
-  const seg = `<div class="seg l6" style="margin-bottom:10px" role="group" aria-label="Уровень сложности">${LEVELS.map(l => `<button type="button" data-level="${l}" aria-pressed="${l === app.level}">${l}</button>`).join('')}</div>`;
-  const top = seg + `<div class="quota"><span>Уровень <b>${app.level}</b> · изучаю ${learning}</span><span>Осталось выбрать сегодня: <b>${Math.max(0, app.quota)}</b></span></div>`;
+  const seg = `<div class="seg l6" style="margin-bottom:10px" role="group" aria-label="Difficulty level">${LEVELS.map(l => `<button type="button" data-level="${l}" aria-pressed="${l === app.level}">${l}</button>`).join('')}</div>`;
+  const top = seg + `<div class="quota"><span>Level <b>${app.level}</b> · learning ${learning}</span><span>Left to pick today: <b>${Math.max(0, app.quota)}</b></span></div>`;
   if (app.quota <= 0) {
-    el.innerHTML = top + `<div class="card empty"><div class="big">✅</div><h2>На сегодня набор готов</h2><p class="muted">Завтра появится ещё ${set.perDay} слов. А пока можно поучить выбранные.</p>
-      <div class="btns" style="justify-content:center"><button class="btn" data-go="app-quiz">🎯 Учить слова</button><button class="btn gh" data-more>➕ Взять ещё ${set.perDay}</button></div></div>`;
+    el.innerHTML = top + `<div class="card empty"><div class="big">✅</div><h2>Today’s set is ready</h2><p class="muted">${set.perDay} more words tomorrow. Meanwhile, practise the ones you picked.</p>
+      <div class="btns" style="justify-content:center"><button class="btn" data-go="app-quiz">🎯 Practise</button><button class="btn gh" data-more>➕ Take ${set.perDay} more</button></div></div>`;
     return;
   }
   newCand = await candidate();
   if (view !== 'new') return;
   if (!newCand) {
     const list = LISTS[app.level], nx = LEVELS[LEVELS.indexOf(app.level) + 1];
-    el.innerHTML = top + `<div class="card empty"><div class="big">${list ? '🏆' : '📴'}</div><h2>${list ? 'Все слова уровня ' + app.level + ' разобраны' : 'Не удалось загрузить слова'}</h2>
-      <p class="muted">${list ? 'Можно перейти на следующий уровень.' : 'Откройте приложение один раз с интернетом, чтобы слова сохранились на устройстве.'}</p>
-      ${list && nx ? `<button class="btn" data-level="${nx}">Перейти на ${nx}</button>` : ''}</div>`;
+    el.innerHTML = top + `<div class="card empty"><div class="big">${list ? '🏆' : '📴'}</div><h2>${list ? 'All ' + app.level + ' words are done' : 'Could not load words'}</h2>
+      <p class="muted">${list ? 'You can move to the next level.' : 'Open the app once while online so the words are saved on this device.'}</p>
+      ${list && nx ? `<button class="btn" data-level="${nx}">Go to ${nx}</button>` : ''}</div>`;
     return;
   }
   const x = newCand;
   el.innerHTML = top + `<div class="card pick">
-    <div class="head"><div class="qw"><span class="em">${esc(x.e)}</span><span class="wd">${esc(x.w)}</span><button class="ib" data-sayw aria-label="Озвучить">${IC.spk}</button></div>
-    <div class="tr">${esc(x.t)}</div><div class="ex">${markWord(x.ex, x.w)}<i>${esc(x.exT)}</i></div></div>
+    <div class="head"><div class="qw"><span class="em">${esc(x.e)}</span><span class="wd">${esc(x.w)}</span><button class="ib" data-sayw aria-label="Play">${IC.spk}</button></div>
+    <div class="tr">${esc(EN() ? x.d || x.t : x.t)}</div><div class="ex">${markWord(x.ex, x.w)}${EN() ? '' : `<i>${esc(x.exT)}</i>`}</div></div>
     <div style="margin-top:14px">
-      <button class="choice" data-c="known"><span class="ci">🗑️</span>Знаю это слово</button>
-      <button class="choice" data-c="skip"><span class="ci">⏭️</span>Пропустить в этот раз</button>
-      <button class="choice" data-c="learn"><span class="ci">✅</span>Буду изучать</button>
+      <button class="choice" data-c="known"><span class="ci">🗑️</span>I know this word</button>
+      <button class="choice" data-c="skip"><span class="ci">⏭️</span>Skip this time</button>
+      <button class="choice" data-c="learn"><span class="ci">✅</span>I’ll learn it</button>
     </div></div>`;
 }
 $('v-new').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) return go(b.dataset.go);
   if (b.hasAttribute('data-more')) { app.quota = Math.max(0, app.quota) + set.perDay; saveApp(); renderNew(); return; }
-  if (b.dataset.level) { app.level = b.dataset.level; newCand = null; saveApp(); renderNew(); toast('Уровень ' + app.level); return; }
+  if (b.dataset.level) { app.level = b.dataset.level; newCand = null; saveApp(); renderNew(); toast('Level ' + app.level); return; }
   if (b.hasAttribute('data-sayw') && newCand) return say(newCand.w, 'en-US');
   if (b.dataset.c && newCand) {
     const k = akey(newCand.w), prev = app.words[k] || {};
-    app.words[k] = { ...prev, w: newCand.w, t: newCand.t, e: newCand.e, ex: newCand.ex, exT: newCand.exT, lvl: newCand.lvl, s: b.dataset.c, at: Date.now() };
-    if (b.dataset.c === 'learn') { app.quota--; toast('✅ ' + newCand.w + ' — в изучении'); }
+    app.words[k] = { ...prev, w: newCand.w, t: newCand.t, d: newCand.d, e: newCand.e, ex: newCand.ex, exT: newCand.exT, lvl: newCand.lvl, s: b.dataset.c, at: Date.now() };
+    if (b.dataset.c === 'learn') { app.quota--; toast('✅ ' + newCand.w + ' — added to learning'); }
     newCand = null;
     saveApp(); renderNew();
   }
@@ -587,16 +605,16 @@ $('v-new').addEventListener('click', e => {
 function renderHome() {
   const myN = Object.keys(words).length, myE = pool('my-fix').length, apN = pool('app-quiz').length, apE = pool('app-fix').length;
   const T = (g, ico, t, d, n, hi) => `<button class="card task" data-go="${g}"><span class="ico">${ico}</span><span><b>${t}</b><span>${d}</span></span>${n != null ? `<span class="badge ${hi ? '' : 'z'}">${n}</span>` : '<span></span>'}</button>`;
-  $('homeTasks').innerHTML = `<div class="sec">📚 Слова от приложения · уровень ${app.level}</div><div class="tasks">
-    ${T('new', '🆕', 'Новый набор слов', app.quota > 0 ? `Выбери слова на сегодня: ещё ${app.quota}` : 'На сегодня выбрано — завтра будут новые', Math.max(0, app.quota), app.quota > 0)}
-    ${T('app-quiz', '🎯', 'Изучение слов', 'Викторина по выбранным словам', apN, false)}
-    ${T('app-fix', '🩹', 'Ошибки в изучаемых', 'Только слова, где была ошибка', apE, apE > 0)}
-    </div><div class="sec">✍️ Мои слова</div><div class="tasks">
-    ${T('my-quiz', '✍️', 'Мои слова', 'Викторина по словам, которые ты вписала', myN, false)}
-    ${T('my-fix', '🔁', 'Мои ошибки', 'Исправление ошибок в своих словах', myE, myE > 0)}
-    ${T('dict', '📖', 'Мой словарь', 'Добавить, изменить, найти слова', null)}
-    </div><div class="sec">📊 Итоги</div><div class="tasks">
-    ${T('progress', '📊', 'Прогресс', 'Слова по уровням и что уже выучено', null)}
+  $('homeTasks').innerHTML = `<div class="sec">📚 Suggested words · level ${app.level}</div><div class="tasks">
+    ${T('new', '🆕', 'New word set', app.quota > 0 ? `Pick today’s words: ${app.quota} left` : 'Done for today — new words tomorrow', Math.max(0, app.quota), app.quota > 0)}
+    ${T('app-quiz', '🎯', 'Learning', 'Quiz on the words you picked', apN, false)}
+    ${T('app-fix', '🩹', 'Learning mistakes', 'Only words you got wrong', apE, apE > 0)}
+    </div><div class="sec">✍️ My words</div><div class="tasks">
+    ${T('my-quiz', '✍️', 'My words', 'Quiz on the words you added', myN, false)}
+    ${T('my-fix', '🔁', 'My mistakes', 'Fix mistakes in your own words', myE, myE > 0)}
+    ${T('dict', '📖', 'My dictionary', 'Add, edit and find words', null)}
+    </div><div class="sec">📊 Stats</div><div class="tasks">
+    ${T('progress', '📊', 'Progress', 'Words by level and what you have learned', null)}
     </div>`;
 }
 $('homeTasks').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -605,11 +623,11 @@ function renderSearch() {
   const q = norm($('q').value), r = $('res');
   if (!q) { r.hidden = true; return; }
   found = [];
-  for (const x of Object.values(words)) if (norm(x.w).includes(q) || norm(x.t).includes(q)) found.push({ x, src: 'мои', lang: set.lgW });
-  for (const l of LEVELS) for (const e of LISTS[l] || []) if (norm(e.w).includes(q) || norm(e.t).includes(q)) found.push({ x: { ...e, ...(app.words[akey(e.w)] || {}) }, src: l, lang: 'en-US' });
+  for (const x of Object.values(words)) if (norm(x.w).includes(q) || norm(x.t).includes(q)) found.push({ x, src: 'mine', lang: set.lgW });
+  for (const l of LEVELS) for (const e of LISTS[l] || []) if (norm(e.w).includes(q) || norm(e.t).includes(q) || norm(e.d).includes(q)) found.push({ x: { ...e, ...(app.words[akey(e.w)] || {}) }, src: l, lang: 'en-US' });
   r.hidden = false;
-  r.innerHTML = found.length ? found.slice(0, 40).map((o, i) => `<div class="row"><div><div class="w">${esc(o.x.e || '')} ${esc(o.x.w)}<span class="tag ${o.x.s === 'learn' ? 'l' : ''}">${esc(o.src)}${o.x.s === 'learn' ? ' · учу' : o.x.s === 'known' ? ' · знаю' : ''}</span></div><div class="t">${esc(o.x.t)}</div></div>
-    <div class="acts"><button class="ib" data-i="${i}" aria-label="Озвучить">${IC.spk}</button></div></div>`).join('') : '<p class="muted" style="padding:10px 14px;margin:0">Ничего не найдено</p>';
+  r.innerHTML = found.length ? found.slice(0, 40).map((o, i) => `<div class="row"><div><div class="w">${esc(o.x.e || '')} ${esc(o.x.w)}<span class="tag ${o.x.s === 'learn' ? 'l' : ''}">${esc(o.src)}${o.x.s === 'learn' ? ' · learning' : o.x.s === 'known' ? ' · known' : ''}</span></div><div class="t">${esc(o.src !== 'mine' && EN() ? o.x.d || o.x.t : o.x.t)}</div></div>
+    <div class="acts"><button class="ib" data-i="${i}" aria-label="Play">${IC.spk}</button></div></div>`).join('') : '<p class="muted" style="padding:10px 14px;margin:0">Nothing found</p>';
 }
 $('res').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const o = found[+b.dataset.i]; if (o) say(o.x.w, o.lang); } });
 $('q').addEventListener('input', async () => { renderSearch(); if (LEVELS.some(l => !LISTS[l])) { await Promise.all(LEVELS.map(loadLevel)); renderSearch(); } });
@@ -623,13 +641,13 @@ function renderList() {
   const rows = Object.entries(words).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).filter(([, x]) => !q || norm(x.w).includes(q) || norm(x.t).includes(q));
   $('list').innerHTML = rows.length ? rows.map(([id, x]) => `
     <div class="row" data-id="${esc(id)}">
-      <div><div class="w">${esc(x.e || '')} ${esc(x.w)}${x.err ? '<span class="tag e">ошибка</span>' : ''}${x.ok >= 3 ? '<span class="tag l">выучено</span>' : ''}</div><div class="t">${esc(x.t)}</div></div>
+      <div><div class="w">${esc(x.e || '')} ${esc(x.w)}${x.err ? '<span class="tag e">mistake</span>' : ''}${x.ok >= 3 ? '<span class="tag l">learned</span>' : ''}</div><div class="t">${esc(x.t)}</div></div>
       <div class="acts">
-        <button class="ib" data-a="say" aria-label="Озвучить">${IC.spk}</button>
-        <button class="ib" data-a="edit" aria-label="Изменить">${IC.edit}</button>
-        <button class="ib" data-a="del" aria-label="Удалить">${IC.del}</button>
+        <button class="ib" data-a="say" aria-label="Play">${IC.spk}</button>
+        <button class="ib" data-a="edit" aria-label="Edit">${IC.edit}</button>
+        <button class="ib" data-a="del" aria-label="Delete">${IC.del}</button>
       </div>
-    </div>`).join('') : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Ничего не найдено' : 'Пока пусто. Добавьте первое слово выше.'}</p>`;
+    </div>`).join('') : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Nothing found' : 'Empty for now. Add your first word above.'}</p>`;
 }
 $('dq').addEventListener('input', renderList);
 $('list').addEventListener('click', e => {
@@ -637,13 +655,13 @@ $('list').addEventListener('click', e => {
   const row = b.closest('.row'), id = row.dataset.id, x = words[id]; if (!x) return;
   const a = b.dataset.a;
   if (a === 'say') say(x.w, set.lgW);
-  if (a === 'del') { delete words[id]; saveWords(); refresh(); toast('Слово удалено'); }
+  if (a === 'del') { delete words[id]; saveWords(); refresh(); toast('Word deleted'); }
   if (a === 'edit') {
     editing = id;
     row.style.gridTemplateColumns = 'minmax(0,1fr)';
-    row.innerHTML = `<div class="two"><input id="ew" value="${esc(x.w)}" aria-label="Слово"><input id="et" value="${esc(x.t)}" aria-label="Перевод"></div>
-      <input id="ee" value="${esc(x.e || '')}" aria-label="Эмодзи" placeholder="Эмодзи">
-      <div class="btns"><button class="btn" data-a="save">Сохранить</button><button class="btn gh" data-a="cancel">Отмена</button></div>`;
+    row.innerHTML = `<div class="two"><input id="ew" value="${esc(x.w)}" aria-label="Word"><input id="et" value="${esc(x.t)}" aria-label="Translation"></div>
+      <input id="ee" value="${esc(x.e || '')}" aria-label="Emoji" placeholder="Emoji">
+      <div class="btns"><button class="btn" data-a="save">Save</button><button class="btn gh" data-a="cancel">Cancel</button></div>`;
     $('ew').focus();
   }
   if (a === 'save') {
@@ -657,7 +675,7 @@ $('list').addEventListener('click', e => {
 $('addForm').addEventListener('submit', e => {
   e.preventDefault();
   const w = $('inW').value.trim(), t = $('inT').value.trim(), em = $('inE').value.trim();
-  if (!w || !t) { toast('Нужны и слово, и перевод'); return; }
+  if (!w || !t) { toast('Both a word and a translation are needed'); return; }
   words[newId()] = { w, t, e: em, err: false, miss: 0, ok: 0, created: Date.now(), hints: [] };
   saveWords(); refresh(); toast('➕ ' + w);
   $('inW').value = ''; $('inT').value = ''; $('inE').value = ''; $('inW').focus();
@@ -669,7 +687,7 @@ $('bulkBtn').addEventListener('click', () => {
     if (m.length >= 2 && m[0].trim() && m.slice(1).join(' ').trim()) { words[newId() + n] = { w: m[0].trim(), t: m.slice(1).join(' ').trim(), err: false, miss: 0, ok: 0, created: Date.now() + n, hints: [] }; n++; }
   }
   saveWords(); refresh();
-  toast(n ? `Добавлено слов: ${n}` : 'Не нашла пар «слово - перевод»');
+  toast(n ? `Words added: ${n}` : 'No “word - translation” pairs found');
   if (n) $('bulk').value = '';
 });
 
@@ -688,38 +706,38 @@ async function renderProgress() {
   }).join('');
   const my = Object.values(words), learn = Object.values(app.words).filter(v => v.s === 'learn');
   el.innerHTML = `<div class="card" style="padding:10px 0 12px">
-      <div class="legend">Слова по уровням:<br><b>изучено</b> / знакомы / осталось</div>${lvRows}</div>
-    <div class="sec">✍️ Мои слова</div>
-    <div class="card stats"><div><b>${my.length}</b><span>всего</span></div><div><b>${my.filter(x => x.ok >= 3).length}</b><span>выучено</span></div><div><b>${my.filter(x => x.err).length}</b><span>в ошибках</span></div></div>
-    <div class="sec">🎯 Изучаемые слова · ${learn.length}</div>
-    <div class="card search">${SEARCH_IC}<input id="pq" type="search" placeholder="Найти среди изучаемых" autocomplete="off" aria-label="Найти среди изучаемых" value="${esc(progQ)}"></div>
+      <div class="legend">Words by level:<br><b>learned</b> / known / left</div>${lvRows}</div>
+    <div class="sec">✍️ My words</div>
+    <div class="card stats"><div><b>${my.length}</b><span>total</span></div><div><b>${my.filter(x => x.ok >= 3).length}</b><span>learned</span></div><div><b>${my.filter(x => x.err).length}</b><span>mistakes</span></div></div>
+    <div class="sec">🎯 Words I’m learning · ${learn.length}</div>
+    <div class="card search">${SEARCH_IC}<input id="pq" type="search" placeholder="Search learning words" autocomplete="off" aria-label="Search learning words" value="${esc(progQ)}"></div>
     <div class="card res" id="plist"></div>
-    <p class="muted" style="text-align:center">Слово считается выученным после 3 верных ответов с первой попытки.</p>`;
+    <p class="muted" style="text-align:center">A word counts as learned after 3 correct first-try answers.</p>`;
   renderLearnList();
   $('pq').addEventListener('input', e => { progQ = e.target.value; renderLearnList(); });
 }
 function renderLearnList() {
   const q = norm(progQ);
   const lr = Object.values(app.words).filter(v => v.s === 'learn' && (!q || norm(v.w).includes(q) || norm(v.t).includes(q))).sort((a, b) => b.at - a.at);
-  $('plist').innerHTML = lr.length ? lr.map(v => `<div class="row" data-k="${esc(akey(v.w))}"><div><div class="w">${esc(v.e)} ${esc(v.w)}<span class="tag ${v.ok >= 3 ? 'l' : ''}">${v.lvl}${v.ok >= 3 ? ' · выучено' : ' · ' + Math.min(v.ok || 0, 3) + '/3'}</span>${v.err ? '<span class="tag e">ошибка</span>' : ''}</div><div class="t">${esc(v.t)}</div></div>
-    <div class="acts"><button class="ib" data-a="say" aria-label="Озвучить">${IC.spk}</button><button class="ib" data-a="known" aria-label="Убрать из изучения">${IC.del}</button></div></div>`).join('')
-    : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Ничего не найдено' : 'Пока нет. Выберите слова в «Новом наборе слов».'}</p>`;
+  $('plist').innerHTML = lr.length ? lr.map(v => `<div class="row" data-k="${esc(akey(v.w))}"><div><div class="w">${esc(v.e)} ${esc(v.w)}<span class="tag ${v.ok >= 3 ? 'l' : ''}">${v.lvl}${v.ok >= 3 ? ' · learned' : ' · ' + Math.min(v.ok || 0, 3) + '/3'}</span>${v.err ? '<span class="tag e">mistake</span>' : ''}</div><div class="t">${esc(EN() ? v.d || v.t : v.t)}</div></div>
+    <div class="acts"><button class="ib" data-a="say" aria-label="Play">${IC.spk}</button><button class="ib" data-a="known" aria-label="Remove from learning">${IC.del}</button></div></div>`).join('')
+    : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Nothing found' : 'None yet. Pick words in “New word set”.'}</p>`;
 }
 $('v-progress').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const k = b.closest('.row').dataset.k, v = app.words[k]; if (!v) return;
   if (b.dataset.a === 'say') say(v.w, 'en-US');
-  if (b.dataset.a === 'known') { app.words[k] = { ...v, s: 'known' }; saveApp(); toast('Убрано из изучения и отмечено как знакомое'); renderProgress(); }
+  if (b.dataset.a === 'known') { app.words[k] = { ...v, s: 'known' }; saveApp(); toast('Removed from learning and marked as known'); renderProgress(); }
 });
 
 /* ---------- settings: level ---------- */
 function renderLevelSeg() { $('lvlSeg').innerHTML = LEVELS.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === app.level}">${l}</button>`).join(''); }
-$('lvlSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { app.level = b.dataset.l; saveApp(); renderLevelSeg(); loadLevel(app.level); toast('Уровень ' + app.level); } });
+$('lvlSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { app.level = b.dataset.l; saveApp(); renderLevelSeg(); loadLevel(app.level); toast('Level ' + app.level); } });
 
 /* ---------- export / import ---------- */
 const dump = () => JSON.stringify({ app: 'moi-slova', v: 2, words, appData: app });
 function importText(txt) {
-  let j; try { j = JSON.parse(txt.trim()); } catch { toast('Не получилось прочитать код'); return; }
+  let j; try { j = JSON.parse(txt.trim()); } catch { toast('Could not read the code'); return; }
   let n = 0;
   const w = j.app === 'moi-slova' ? (j.words || {}) : (j.words || j);
   for (const [k, v] of Object.entries(w)) if (v && typeof v.w === 'string' && typeof v.t === 'string') { words[k] = { ...(words[k] || {}), ...v }; n++; }
@@ -728,23 +746,23 @@ function importText(txt) {
     if (LEVELS.includes(j.appData.level)) app.level = j.appData.level;
   }
   saveWords(); saveApp(); refresh(); renderLevelSeg();
-  toast(n ? `Импортировано слов: ${n}` : 'В коде нет слов');
+  toast(n ? `Words imported: ${n}` : 'No words in the code');
 }
 $('expCopy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(dump()); toast('Код скопирован — вставьте его на другом устройстве'); }
-  catch { $('impText').value = dump(); $('impText').select(); toast('Скопируйте код из поля ниже'); }
+  try { await navigator.clipboard.writeText(dump()); toast('Code copied — paste it on the other device'); }
+  catch { $('impText').value = dump(); $('impText').select(); toast('Copy the code from the box below'); }
 });
 $('expFile').addEventListener('click', async () => {
-  const name = 'moi-slova-' + today() + '.json';
+  const name = 'my-words-' + today() + '.json';
   const file = new File([dump()], name, { type: 'application/json' });
-  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Мои слова' }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'My Words' }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });
 $('impFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importText(await f.text()); e.target.value = ''; });
 $('impBtn').addEventListener('click', () => { if ($('impText').value.trim()) { importText($('impText').value); $('impText').value = ''; } });
 
 /* ---------- routing ---------- */
-const VIEW_TITLES = { home: 'Мои слова', new: '🆕 Новый набор слов', dict: '📖 Мой словарь', progress: '📊 Прогресс', settings: '⚙️ Настройки', ...TITLES };
+const VIEW_TITLES = { home: 'My Words', new: '🆕 New word set', dict: '📖 My dictionary', progress: '📊 Progress', settings: '⚙️ Settings', ...TITLES };
 let view = 'home';
 function go(v) { location.hash = v === 'home' ? '' : v; }
 function route() {
