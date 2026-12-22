@@ -132,6 +132,27 @@ details[open]{padding-bottom:14px}
 .toast[hidden]{display:none}
 .net{font-size:12px;color:var(--mute);text-align:center}
 .net:not(:empty){margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px}
+.chip{flex:none;border:0;border-radius:18px;min-height:36px;padding:6px 14px;background:var(--card);color:var(--ink);font-weight:500;box-shadow:var(--sh);border:1px solid var(--bd)}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff}
+.chip.add{color:var(--acc)}
+.phead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.phead h2{margin:0 auto 0 0;font-size:17px}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.red{background:var(--badbg);color:var(--badt)}
+.prog{height:6px;border-radius:3px;background:var(--pill);overflow:hidden;margin:0 0 10px}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.timer{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:6px 0 2px}
+.sum{display:flex;justify-content:center;gap:18px;margin:10px 0 16px;font-size:15px}
+.about{margin-top:26px;padding:0}
+.about summary{padding:0 16px;color:var(--mute);font-weight:500;justify-content:space-between}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:'›';font-size:22px;transition:transform .2s}
+.about[open] summary::after{transform:rotate(90deg)}
+.about .me{display:flex;align-items:center;gap:14px;padding:4px 16px 16px}
+.about img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.about b{display:block;font-size:16px}
+.rowsel{min-height:40px;padding:6px 10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -151,30 +172,35 @@ details[open]{padding-bottom:14px}
   </section>
 
   <section class="view" id="v-new" hidden></section>
-  <section class="view" id="v-my-quiz" hidden></section>
-  <section class="view" id="v-my-fix" hidden></section>
-  <section class="view" id="v-app-quiz" hidden></section>
-  <section class="view" id="v-app-fix" hidden></section>
+  <section class="view" id="v-game" hidden></section>
 
   <section class="view" id="v-dict" hidden>
-    <div class="card">
+    <div class="chips" id="chips"></div>
+    <div class="card" id="newPack" hidden>
+      <form class="form" id="packForm">
+        <label>New pack name<input id="packName" autocomplete="off" placeholder="e.g. Travel" maxlength="40"></label>
+        <div class="btns"><button class="btn" type="submit">Create pack</button><button class="btn gh" type="button" id="packCancel">Cancel</button></div>
+      </form>
+    </div>
+    <div class="card" id="packCard">
+      <div class="phead" id="phead"></div>
       <form class="form" id="addForm">
         <div class="two">
           <label>Word<input id="inW" autocomplete="off" autocapitalize="off" placeholder="apple"></label>
           <label>Translation<input id="inT" autocomplete="off" placeholder="яблоко"></label>
         </div>
         <label>Emoji (optional)<input id="inE" autocomplete="off" placeholder="🍎" maxlength="8"></label>
-        <button class="btn" type="submit">Add word</button>
+        <button class="btn" type="submit">Add word to this pack</button>
         <p class="muted" style="margin:0">Several translations? Separate them with commas — any one counts.</p>
       </form>
       <details>
         <summary>📋 Add a list</summary>
         <p class="muted">One pair per line: <code>word - translation</code></p>
         <textarea id="bulk" rows="5" placeholder="cat - кошка&#10;dog - собака"></textarea>
-        <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Add all</button>
+        <button class="btn" id="bulkBtn" type="button" style="margin-top:8px">Add all to this pack</button>
       </details>
     </div>
-    <div class="card search" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="Search my dictionary" autocomplete="off" aria-label="Search my dictionary"></div>
+    <div class="card search" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="Search this pack" autocomplete="off" aria-label="Search this pack"></div>
     <div class="card res" id="list"></div>
   </section>
 
@@ -190,7 +216,7 @@ details[open]{padding-bottom:14px}
       <div style="display:grid;gap:4px"><span class="muted" style="font-size:13px">Difficulty level</span><div class="seg l6" id="lvlSeg" role="group" aria-label="Difficulty level"></div></div>
       <div style="display:grid;gap:4px"><span class="muted" style="font-size:13px">Show suggested words with</span><div class="seg" id="meanSeg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-v="en">English explanation</button><button type="button" data-v="ru">Russian translation</button></div></div>
       <label>New words per day (10 on the first day)<select id="perDay"><option>3</option><option>5</option><option>7</option><option>10</option></select></label>
-      <p class="muted" style="margin:0">B1 intermediate, B2 upper-intermediate, C1 advanced, C2 proficient.</p>
+      <p class="muted" style="margin:0">B1 intermediate, B2 upper-intermediate, C1 advanced, C2 proficient. A new day starts at 08:00 Moscow time.</p>
     </div>
     <div class="sec">My words: languages (for speech)</div>
     <div class="card form two">
@@ -199,7 +225,7 @@ details[open]{padding-bottom:14px}
     </div>
     <div class="sec">Move to another device & backup</div>
     <div class="card form">
-      <p class="muted" style="margin:0">Saves all words and progress. Importing on another device adds new items and updates matching ones.</p>
+      <p class="muted" style="margin:0">Saves all words, packs and progress. Importing on another device adds new items and updates matching ones.</p>
       <div class="btns">
         <button class="btn" type="button" id="expFile">💾 Save file</button>
         <button class="btn gh" type="button" id="expCopy">📋 Copy code</button>
@@ -208,6 +234,10 @@ details[open]{padding-bottom:14px}
       <textarea id="impText" rows="3" placeholder="Or paste the copied code here"></textarea>
       <button class="btn gh" type="button" id="impBtn">Import code</button>
     </div>
+    <details class="card about">
+      <summary>About</summary>
+      <div class="me"><img src="author.jpg" alt="Alina Zhuravleva" loading="lazy"><div><span class="muted">Author · vibe coder</span><b>Alina Zhuravleva</b></div></div>
+    </details>
   </section>
 </main>
 <div class="toast" id="toast" hidden></div>
@@ -223,7 +253,6 @@ const IC = {
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
 };
-const SEARCH_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 const LANGS = [['en-US','English'],['en-GB','English (UK)'],['ru-RU','Russian'],['de-DE','German'],['fr-FR','French'],['es-ES','Spanish'],['it-IT','Italian'],['pt-BR','Portuguese'],['tr-TR','Turkish'],['zh-CN','Chinese'],['ja-JP','Japanese'],['ko-KR','Korean'],['uk-UA','Ukrainian'],['pl-PL','Polish'],['ar-SA','Arabic']];
 const langName = c => (LANGS.find(l => l[0] === c) || [, c])[1];
 const LEVELS = ['B1','B2','C1','C2'];
@@ -232,13 +261,19 @@ const load = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem
 let tt;
 function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3200); }
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast('Could not save: storage is full'); } };
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- day: a new day starts at 08:00 Moscow time (05:00 UTC) ---------- */
+const dayKey = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+function nextReset() { const t = new Date(); t.setUTCHours(5, 0, 0, 0); if (t <= Date.now()) t.setUTCDate(t.getUTCDate() + 1); return t.getTime(); }
+const dayDiff = (a, b) => Math.round((new Date(b + 'T12:00Z') - new Date(a + 'T12:00Z')) / 864e5);
+function left(ms) { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return [h, m, s % 60].map(n => String(n).padStart(2, '0')).join(':'); }
+function leftShort(ms) { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : m + 'm'; }
 
 /* ---------- settings ---------- */
 let set = load('vocab.set', { lgW: 'en-US', lgT: 'ru-RU', theme: 'auto', perDay: 5, meaning: 'en' });
-const EN = () => set.meaning !== 'ru';
 const saveSet = () => save('vocab.set', set);
+const EN = () => set.meaning !== 'ru';
 function applyTheme() {
   const r = document.documentElement;
   if (set.theme === 'auto') r.removeAttribute('data-theme'); else r.dataset.theme = set.theme;
@@ -248,63 +283,73 @@ function applyTheme() {
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 $('themeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { set.theme = b.dataset.v; saveSet(); applyTheme(); } });
+function renderMeanSeg() { for (const b of $('meanSeg').children) b.setAttribute('aria-pressed', b.dataset.v === (EN() ? 'en' : 'ru')); }
+$('meanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set.meaning = b.dataset.v; saveSet(); renderMeanSeg(); for (const g of Object.values(G)) if (g) g.card = null; saveG(); });
 for (const k of ['lgW', 'lgT']) {
   $(k).innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
   $(k).value = set[k];
   $(k).addEventListener('change', e => { set[k] = e.target.value; saveSet(); });
 }
-function renderMeanSeg() { for (const b of $('meanSeg').children) b.setAttribute('aria-pressed', b.dataset.v === (EN() ? 'en' : 'ru')); }
-$('meanSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set.meaning = b.dataset.v; saveSet(); renderMeanSeg(); for (const m of ['app-quiz', 'app-fix']) st.cards[m].id = null; });
-renderMeanSeg();
 $('perDay').value = String(set.perDay);
 $('perDay').addEventListener('change', e => { set.perDay = +e.target.value; saveSet(); });
 
-/* ---------- my words ---------- */
-let words = load('vocab.words', {});   // id -> {w,t,e,err,miss,ok,created,hints,hintsDone}
+/* ---------- my words and packs ---------- */
+let words = load('vocab.words', {});   // id -> {w,t,e,pack,err,miss,ok,created,hints,hintsDone}
+let packs = load('vocab.packs', {});   // id -> {name, created}
 const saveWords = () => save('vocab.words', words);
+const savePacks = () => save('vocab.packs', packs);
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function ensurePacks() {
+  if (!Object.keys(packs).length) packs.p1 = { name: 'My first pack', created: Date.now() };
+  const firstP = packOrder()[0];
+  for (const v of Object.values(words)) if (!packs[v.pack]) v.pack = firstP;
+  savePacks(); saveWords();
+}
+const packOrder = () => Object.keys(packs).sort((a, b) => packs[a].created - packs[b].created);
+ensurePacks();
 try { navigator.storage?.persist?.(); } catch {}
-const newId = () => 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-/* ---------- words from the app ---------- */
-let app = load('vocab.app', { level: 'B1', lastDay: '', quota: 0, words: {} });  // words: key -> {w,t,e,ex,exT,lvl,s,at,err,miss,ok,hints,hintsDone}
+/* ---------- suggested words ---------- */
+let app = load('vocab.app', { level: 'B1', lastDay: '', quota: 0, words: {} });
 const saveApp = () => save('vocab.app', app);
 if (!LEVELS.includes(app.level)) app.level = 'B1';
 for (const [k, v] of Object.entries(app.words)) if (!LEVELS.includes(v.lvl)) delete app.words[k];
 saveApp();
 function rollDay() {
-  const d = today();
+  const d = dayKey();
   if (!app.lastDay) { app.quota = 10; app.lastDay = d; }
-  else if (d > app.lastDay) { app.quota = Math.min(app.quota + set.perDay * Math.max(1, dayDiff(app.lastDay, d)), 40); app.lastDay = d; }
+  else if (d > app.lastDay) { app.quota = Math.min(Math.max(0, app.quota) + set.perDay * Math.max(1, dayDiff(app.lastDay, d)), 40); app.lastDay = d; }
   saveApp();
 }
 rollDay();
-if (!set.hintsEn) {
-  for (const o of [words, app.words]) for (const v of Object.values(o)) { v.hints = []; v.hintsDone = {}; }
-  set.hintsEn = true; saveSet(); saveWords(); saveApp();
-}
+if (!set.hintsEn) { for (const o of [words, app.words]) for (const v of Object.values(o)) { v.hints = []; v.hintsDone = {}; } set.hintsEn = true; saveSet(); saveWords(); saveApp(); }
 const LISTS = {};
+const akey = w => w.toLowerCase();
 async function loadLevel(l) {
   if (LISTS[l]) return LISTS[l];
-  try { const r = await fetch(l + '.json'); LISTS[l] = (await r.json()).map(a => ({ w: a[0], t: a[1], e: a[2], ex: a[3], exT: a[4], d: a[5] || '', lvl: l }));
-    let ch = false; for (const e of LISTS[l]) { const v = app.words[akey(e.w)]; if (v && v.d !== e.d) { v.d = e.d; ch = true; } } if (ch) saveApp(); }
-  catch { return null; }
+  try {
+    const r = await fetch(l + '.json');
+    LISTS[l] = (await r.json()).map(a => ({ w: a[0], t: a[1], e: a[2], ex: a[3], exT: a[4], d: a[5] || '', lvl: l }));
+    let ch = false; for (const e of LISTS[l]) { const v = app.words[akey(e.w)]; if (v && v.d !== e.d) { v.d = e.d; ch = true; } } if (ch) saveApp();
+  } catch { return null; }
   return LISTS[l];
 }
-const akey = w => w.toLowerCase();
 
-/* ---------- decks ---------- */
-const deckOf = mode => mode.split('-')[0];
-function items(deck) {
-  if (deck === 'my') return words;
-  const o = {}; for (const [k, v] of Object.entries(app.words)) if (v.s === 'learn') o[k] = EN() ? { ...v, t: v.d || v.t, exT: '' } : v; return o;
+/* ---------- items ---------- */
+const learningIds = () => Object.keys(app.words).filter(k => app.words[k].s === 'learn');
+function item(src, id) {
+  if (src === 'my') return words[id];
+  const v = app.words[id]; if (!v || v.s !== 'learn') return null;
+  return EN() ? { ...v, t: v.d || v.t, exT: '' } : v;
 }
-function patch(deck, id, o) {
-  if (deck === 'my') { if (!words[id]) return; words[id] = { ...words[id], ...o }; saveWords(); }
-  else { if (!app.words[id]) return; app.words[id] = { ...app.words[id], ...o }; saveApp(); }
-  refresh();
+function patchItem(src, id, o) {
+  const store = src === 'my' ? words : app.words;
+  if (!store[id]) return;
+  store[id] = { ...store[id], ...o };
+  src === 'my' ? saveWords() : saveApp();
 }
-const langsOf = deck => deck === 'my' ? [set.lgW, set.lgT] : ['en-US', EN() ? 'en-US' : 'ru-RU'];
-const defMode = mode => deckOf(mode) === 'app' && EN();
+const langsOf = src => src === 'my' ? [set.lgW, set.lgT] : ['en-US', EN() ? 'en-US' : 'ru-RU'];
+const defMode = c => c.src === 'app' && EN();
 
 /* ---------- speech ---------- */
 function say(text, lang) {
@@ -325,7 +370,6 @@ addEventListener('online', netShow); addEventListener('offline', netShow); netSh
 const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[.,!?;:"'«»()\[\]]/g, ' ').replace(/^\s*to\s+/, '').replace(/\s+/g, ' ').trim();
 const alts = s => String(s).split(/[,;\/]/).map(norm).filter(Boolean);
 const first = s => String(s).split(/[,;\/]/)[0].trim();
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function stemRe(ans) {
   const parts = [...new Set(alts(ans).concat(norm(ans)).filter(Boolean))].map(a => { const st = a.length > 5 ? a.slice(0, a.length - 2) : a; return reEsc(st).replace(/е/g, '[её]') + '[\\p{L}]*'; });
@@ -334,146 +378,223 @@ function stemRe(ans) {
 function maskAnswer(text, ans) { const re = stemRe(ans); return re ? String(text).replace(re, '•••') : text; }
 function markWord(text, w) { const re = stemRe(w); const t = esc(text); return re ? t.replace(re, m => '<mark>' + m + '</mark>') : t; }
 
-/* ---------- quiz state ---------- */
-const MODES = ['my-quiz', 'my-fix', 'app-quiz', 'app-fix'];
-const fresh = () => ({ id: null, dir: 'wt', kind: 'type', status: 'ask', val: '', wrong: false, picks: [], opts: [], hints: [], hi: 0, letter: false, hintBusy: false, n: 0, right: 0, missed: 0 });
-let st = {};
-try { st = JSON.parse(localStorage.getItem('vocab.state') || '{}'); } catch {}
-st.cards = st.cards || {};
-for (const m of MODES) st.cards[m] = { ...fresh(), ...(st.cards[m] || {}), hintBusy: false };
-const snap = () => save('vocab.state', { cards: st.cards });
-addEventListener('pagehide', snap); document.addEventListener('visibilitychange', snap);
-
-const seen = {};
-const pool = mode => { const it = items(deckOf(mode)); return Object.keys(it).filter(id => mode.endsWith('fix') ? it[id].err : true); };
-function pick(mode) {
-  const c = st.cards[mode], it = items(deckOf(mode)), ids = pool(mode);
-  if (!ids.length) return null;
-  const cand = ids.length > 1 ? ids.filter(i => i !== c.id) : ids;
-  const wt = cand.map(i => (1 / (1 + (seen[i] || 0))) * (it[i].ok >= 3 ? .4 : 1) + (it[i].err ? .5 : 0));
-  let r = Math.random() * wt.reduce((a, b) => a + b, 0);
-  for (let k = 0; k < cand.length; k++) { r -= wt[k]; if (r <= 0) return cand[k]; }
-  return cand[cand.length - 1];
-}
-function distractors(mode, id) {
-  const deck = deckOf(mode), it = items(deck), x = it[id];
-  let src = Object.keys(it).filter(i => i !== id).map(i => it[i].t);
-  if (deck === 'app') src = src.concat((LISTS[x.lvl] || LISTS[app.level] || []).map(e => EN() ? e.d : e.t).filter(Boolean));
-  return shuffle([...new Set(src.filter(t => norm(t) !== norm(x.t)))]).slice(0, 3);
-}
-function nextCard(mode) {
-  const c = st.cards[mode], id = pick(mode);
-  Object.assign(c, { id, status: 'ask', val: '', wrong: false, picks: [], hints: [], hi: 0, letter: false, hintBusy: false, opts: [] });
-  if (!id) return;
-  seen[id] = (seen[id] || 0) + 1;
-  c.n++;
-  const d = mode.endsWith('quiz') && c.n % 5 === 0 ? distractors(mode, id) : [];
-  if (d.length) {
-    c.kind = deckOf(mode) === 'app' && Math.random() < .5 ? 'listen' : 'choice';
-    c.dir = 'wt';
-    c.opts = shuffle([items(deckOf(mode))[id].t, ...d]);
-  } else { c.kind = 'type'; c.dir = defMode(mode) || Math.random() < .5 ? 'tw' : 'wt'; }
-  snap();
-}
-function parts(mode, c) {
-  const x = items(deckOf(mode))[c.id], [lw, lt] = langsOf(deckOf(mode));
-  return c.dir === 'wt' ? { q: x.w, a: x.t, ql: lw, al: lt, x } : { q: x.t, a: x.w, ql: lt, al: lw, x };
-}
-const TITLES = { 'my-quiz': '✍️ My words', 'my-fix': '🔁 My mistakes', 'app-quiz': '🎯 Learning', 'app-fix': '🩹 Learning mistakes' };
-
-function renderGame(mode) {
-  const el = $('v-' + mode), c = st.cards[mode], it = items(deckOf(mode));
-  if (!c.id || !it[c.id]) nextCard(mode);
-  if (!c.id) {
-    const msg = {
-      'my-quiz': ['📝', 'Add your words first', 'The quiz is built from your dictionary.', 'dict', 'Open dictionary'],
-      'my-fix': ['🎉', 'No mistakes', 'Your words go here when you make a mistake or give up.', 'my-quiz', 'Go to quiz'],
-      'app-quiz': ['📚', 'Nothing to learn yet', 'Pick words in “New word set”.', 'new', 'Pick words'],
-      'app-fix': ['🎉', 'No mistakes', 'Learning words go here when you make a mistake or give up.', 'app-quiz', 'Go to learning']
-    }[mode];
-    el.innerHTML = `<div class="card empty"><div class="big">${msg[0]}</div><h2>${msg[1]}</h2><p class="muted">${msg[2]}</p><button class="btn" data-go="${msg[3]}">${msg[4]}</button></div>`;
-    return;
+/* ---------- games ----------
+   learn     : suggested words, each format twice per word, once per day (resets 08:00 MSK)
+   learnfix  : learning mistakes, each format twice per word, finite
+   my:<pack> / my:all / myfix : own words, every word must pass 3 times in a row without mistakes */
+let G = load('vocab.games', {});
+const saveG = () => save('vocab.games', G);
+addEventListener('pagehide', saveG); document.addEventListener('visibilitychange', saveG);
+const LEARN_F = () => EN() ? ['tw', 'tw', 'choice', 'choice', 'listen', 'listen'] : ['tw', 'wt', 'choice', 'choice', 'listen', 'listen'];
+function spread(tasks) {
+  shuffle(tasks);
+  for (let i = 1; i < tasks.length; i++) if (tasks[i].id === tasks[i - 1].id) {
+    const j = tasks.findIndex((t, k) => k > i && t.id !== tasks[i - 1].id && (k + 1 >= tasks.length || tasks[k + 1].id !== tasks[i].id));
+    if (j > 0) [tasks[i], tasks[j]] = [tasks[j], tasks[i]];
   }
-  const p = parts(mode, c), x = p.x, done = c.status !== 'ask', fix = mode.endsWith('fix');
+  return tasks;
+}
+const tasksFor = ids => spread(ids.flatMap(id => LEARN_F().map(f => ({ id, f }))));
+function ensureLearn() {
+  const ids = learningIds(), d = dayKey();
+  let g = G.learn;
+  if (!g || g.day !== d) g = G.learn = { day: d, tasks: tasksFor(ids), pos: 0, right: 0, missed: 0, card: null };
+  else { const have = new Set(g.tasks.map(t => t.id)), add = ids.filter(i => !have.has(i)); if (add.length) g.tasks.push(...tasksFor(add)); }
+  saveG(); return g;
+}
+const errAppIds = () => learningIds().filter(k => app.words[k].err);
+function ensureLearnFix(restart) {
+  let g = G.learnfix;
+  if (!g || (g.done && restart)) { const ids = errAppIds(); g = G.learnfix = { tasks: tasksFor(ids), pos: 0, bad: {}, right: 0, missed: 0, card: null, done: !ids.length }; }
+  else if (!g.done) { const have = new Set(g.tasks.map(t => t.id)), add = errAppIds().filter(i => !have.has(i)); if (add.length) g.tasks.push(...tasksFor(add)); }
+  saveG(); return g;
+}
+function myPool(key) {
+  const ids = Object.keys(words);
+  if (key === 'myfix') return ids.filter(i => words[i].err);
+  if (key === 'my:all') return ids;
+  const p = key.slice(3); return ids.filter(i => words[i].pack === p);
+}
+function myFormats(pool) {
+  const tr = new Set(Object.values(words).map(w => norm(w.t)));
+  return shuffle(tr.size >= 2 ? ['wt', 'tw', 'choice'] : ['wt', 'tw', 'wt']);
+}
+function ensureMy(key, restart) {
+  let g = G[key];
+  const pool = myPool(key);
+  if (!g || (g.done && restart)) {
+    g = G[key] = { need: {}, order: {}, last: null, right: 0, missed: 0, card: null, done: !pool.length, total: pool.length };
+    for (const id of pool) { g.need[id] = 3; g.order[id] = myFormats(pool); }
+  } else if (!g.done) {
+    for (const id of pool) if (!(id in g.need)) { g.need[id] = 3; g.order[id] = myFormats(pool); g.total++; }
+  }
+  saveG(); return g;
+}
+const isLearn = k => k === 'learn' || k === 'learnfix';
+const srcOf = k => isLearn(k) ? 'app' : 'my';
+
+function nextTask(key) {
+  const g = G[key];
+  if (isLearn(key)) {
+    while (g.pos < g.tasks.length && !item('app', g.tasks[g.pos].id)) g.pos++;
+    return g.pos < g.tasks.length ? g.tasks[g.pos] : null;
+  }
+  const live = Object.keys(g.need).filter(id => words[id] && g.need[id] > 0);
+  if (!live.length) return null;
+  const cand = live.length > 1 ? live.filter(i => i !== g.last) : live;
+  const id = cand[Math.random() * cand.length | 0];
+  return { id, f: g.order[id][3 - g.need[id]] || 'wt' };
+}
+function distractors(src, id) {
+  const x = item(src, id);
+  let pool;
+  if (src === 'my') pool = Object.values(words).map(w => w.t);
+  else pool = learningIds().map(k => item('app', k).t).concat((LISTS[x.lvl] || LISTS[app.level] || []).map(e => EN() ? e.d : e.t));
+  return shuffle([...new Set(pool.filter(t => t && norm(t) !== norm(x.t)))]).slice(0, 3);
+}
+function makeCard(key) {
+  const g = G[key], t = nextTask(key);
+  if (!t) { g.card = null; finish(key); return null; }
+  const src = srcOf(key);
+  const c = { src, id: t.id, f: t.f, status: 'ask', val: '', wrong: false, picks: [], opts: [], hints: [], hi: 0, letter: false, hintBusy: false };
+  if (t.f === 'choice' || t.f === 'listen') {
+    const d = distractors(src, t.id);
+    if (d.length) c.opts = shuffle([item(src, t.id).t, ...d]); else c.f = 'wt';
+  }
+  g.card = c; if (!isLearn(key)) g.last = t.id;
+  saveG(); return c;
+}
+function finish(key) {
+  const g = G[key];
+  if (g.done) return;
+  g.done = true;
+  if (key === 'learnfix') { const ids = [...new Set(g.tasks.map(t => t.id))]; for (const id of ids) if (!g.bad[id]) patchItem('app', id, { err: false }); g.fixed = ids.filter(id => !g.bad[id]).length; }
+  if (key === 'myfix') for (const id of Object.keys(g.need)) patchItem('my', id, { err: false });
+  saveG();
+}
+function parts(c) {
+  const x = item(c.src, c.id), [lw, lt] = langsOf(c.src);
+  return c.f === 'tw' ? { q: x.t, a: x.w, ql: lt, al: lw, x } : { q: x.w, a: x.t, ql: lw, al: lt, x };
+}
+
+function gameTitle(key) {
+  if (key === 'learn') return '🎯 Learning';
+  if (key === 'learnfix') return '🩹 Learning mistakes';
+  if (key === 'myfix') return '🔁 My mistakes';
+  if (key === 'my:all') return '🗂️ All my words';
+  return '🎒 ' + (packs[key.slice(3)]?.name || 'Pack');
+}
+let timerI = null;
+function renderGame(key) {
+  const el = $('v-game'), g = G[key];
+  clearInterval(timerI);
+  if (!g.done && (!g.card || !item(g.card.src, g.card.id))) makeCard(key);
+  if (g.done || !g.card) return renderEnd(key);
+  const c = g.card, p = parts(c), x = p.x, done = c.status !== 'ask';
+  let prog, info;
+  if (isLearn(key)) { prog = g.pos / g.tasks.length; info = `${g.pos + 1} / ${g.tasks.length}`; }
+  else { const n = Object.values(g.need); const sum = n.reduce((a, b) => a + Math.max(0, b), 0); prog = 1 - sum / (g.total * 3 || 1); info = `Words left: ${n.filter(v => v > 0).length}`; }
   let head, body;
-  if (c.kind === 'listen' && !done) {
+  if (c.f === 'listen' && !done) {
     head = `<div class="listen"><button class="ib" data-say="q" aria-label="Listen to the word">${IC.spk}</button></div><div class="sub">Listen to the word · choose the meaning</div>`;
   } else {
-    head = `<div class="qw">${x.e && c.dir === 'wt' ? `<span class="em">${esc(x.e)}</span>` : ''}${defMode(mode) && c.dir === 'tw' ? `<span class="em">${esc(x.e || '')}</span><span class="wd" style="font-size:19px;font-weight:500">${esc(maskAnswer(p.q, x.w))}</span>` : `<span class="wd">${esc(p.q)}</span>`}<button class="ib" data-say="q" aria-label="Play">${IC.spk}</button></div>
-      <div class="sub">${c.kind === 'type' ? (c.dir === 'wt' ? 'Type the translation' : 'Type the word') + (defMode(mode) ? '' : ' · ' + esc(langName(p.al))) : 'Choose the meaning'}</div>`;
+    const prompt = defMode(c) && c.f === 'tw' ? `<span class="em">${esc(x.e || '')}</span><span class="wd" style="font-size:19px;font-weight:500">${esc(maskAnswer(p.q, x.w))}</span>`
+      : `${x.e && c.f !== 'tw' ? `<span class="em">${esc(x.e)}</span>` : ''}<span class="wd">${esc(p.q)}</span>`;
+    const sub = c.f === 'tw' ? 'Type the word' : c.f === 'wt' ? 'Type the translation' : 'Choose the meaning';
+    head = `<div class="qw">${prompt}<button class="ib" data-say="q" aria-label="Play">${IC.spk}</button></div><div class="sub">${sub}${(c.f === 'tw' || c.f === 'wt') && !defMode(c) ? ' · ' + esc(langName(p.al)) : ''}</div>`;
   }
-  if (c.kind !== 'type') {
+  if (c.f === 'choice' || c.f === 'listen') {
     body = `<div class="opts">${c.opts.map((o, i) => {
       const ok = norm(o) === norm(p.a), cls = c.picks.includes(i) ? (ok ? 'ok' : 'bad') : (c.status === 'gave' && ok ? 'ok' : '');
       return `<button class="opt ${cls}" data-opt="${i}" ${done ? 'disabled' : ''}><i>${cls === 'ok' ? '✓' : cls === 'bad' ? '✕' : ''}</i><span>${esc(o)}</span></button>`;
-    }).join('')}</div>
-    ${done ? `<div class="nextw"><button class="go ok" data-next aria-label="Next">${IC.check}</button></div>` : ''}`;
+    }).join('')}</div>${done ? `<div class="nextw"><button class="go ok" data-next aria-label="Next">${IC.check}</button></div>` : ''}`;
   } else {
     const cls = c.status === 'ok' ? 'ok' : c.wrong && !done ? 'bad' : '';
     body = `<form class="ans ${cls}">
-      <input id="ans-${mode}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${c.dir === 'wt' ? 'Translation' : 'Word'}" aria-label="Your answer" value="${esc(c.status === 'gave' ? '' : c.val)}" ${done ? 'readonly' : ''}>
+      <input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${c.f === 'wt' ? 'Translation' : 'Word'}" aria-label="Your answer" value="${esc(c.status === 'gave' ? '' : c.val)}" ${done ? 'readonly' : ''}>
       ${done ? `<button class="go ok" type="button" data-next aria-label="Next">${IC.check}</button>` : `<button class="go" type="submit" aria-label="Check">${IC.arrow}</button>`}
     </form>`;
   }
-  const exHtml = (defMode(mode) && c.dir === 'tw' ? `<div class="ex" style="color:var(--ink)">${esc(x.t)}</div>` : '') + (x.ex ? `<div class="ex">${markWord(x.ex, x.w)}<i>${esc(x.exT || '')}</i></div>` : '');
-  const reveal = done ? `<div class="rev"><div class="a">${c.status === 'gave' ? '🙈' : '🎉'} <span>${esc(c.kind === 'listen' ? x.w + ' — ' + x.t : p.a)}</span><button class="ib" data-say="a" aria-label="Play answer">${IC.spk}</button></div>${exHtml}</div>` : '';
-  const hint = c.hints.length || c.hintBusy ? `<div class="hint">${c.hints.map(h => `<p>💡 ${esc(h.text)}</p>${h.src?.length ? `<p class="src">Source: ${h.src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>` : ''}`).join('')}
-      ${c.hintBusy ? '<p class="muted">Looking for a hint…</p>' : ''}</div>` : '';
-  el.innerHTML = `<div class="score"><span>${fix ? 'Left: ' + pool(mode).length + ' · ' : ''}✅ ${c.right}</span><span>❌ ${c.missed}</span></div>
+  const exHtml = (defMode(c) && c.f === 'tw' ? `<div class="ex" style="color:var(--ink)">${esc(x.t)}</div>` : '') + (x.ex ? `<div class="ex">${markWord(x.ex, x.w)}<i>${esc(x.exT || '')}</i></div>` : '');
+  const reveal = done ? `<div class="rev"><div class="a">${c.status === 'gave' ? '🙈' : '🎉'} <span>${esc(c.f === 'listen' ? x.w + ' — ' + x.t : p.a)}</span><button class="ib" data-say="a" aria-label="Play answer">${IC.spk}</button></div>${exHtml}</div>` : '';
+  const hint = c.hints.length || c.hintBusy ? `<div class="hint">${c.hints.map(h => `<p>💡 ${esc(h.text)}</p>${h.src?.length ? `<p class="src">Source: ${h.src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>` : ''}`).join('')}${c.hintBusy ? '<p class="muted">Looking for a hint…</p>' : ''}</div>` : '';
+  el.innerHTML = `<div class="score"><span>${info}</span><span>✅ ${g.right}</span><span>❌ ${g.missed}</span></div>
+    <div class="prog"><i style="width:${Math.round(prog * 100)}%"></i></div>
     <div class="card q">${head}${body}${reveal}${hint}
-      ${done ? '' : `<div class="foot">${c.kind === 'type' ? '<button class="lnk g" data-hint>💡 Hint</button>' : ''}<button class="lnk r" data-give>Give up</button></div>`}
+      ${done ? '' : `<div class="foot">${c.f === 'tw' || c.f === 'wt' ? '<button class="lnk g" data-hint>💡 Hint</button>' : ''}<button class="lnk r" data-give>Give up</button></div>`}
     </div>`;
-  if (!done && c.kind === 'type' && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('ans-' + mode)?.focus({ preventScroll: true }), 0);
+  if (!done && (c.f === 'tw' || c.f === 'wt') && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('ans')?.focus({ preventScroll: true }), 0);
+}
+function renderEnd(key) {
+  const el = $('v-game'), g = G[key];
+  const stats = `<div class="sum"><span>✅ ${g.right}</span><span>❌ ${g.missed}</span></div>`;
+  if (key === 'learn') {
+    if (!g.tasks.length) { el.innerHTML = `<div class="card empty"><div class="big">📚</div><h2>Nothing to learn yet</h2><p class="muted">Pick words in “New word set”.</p><button class="btn" data-go="new">Pick words</button></div>`; return; }
+    const errN = errAppIds().length;
+    el.innerHTML = `<div class="card empty"><div class="big">🎉</div><h2>Done for today!</h2>${stats}<p class="muted">Next round starts in</p><div class="timer" id="timer">${left(nextReset() - Date.now())}</div><p class="muted">at 08:00 Moscow time — with new words to pick</p>
+      <div class="btns" style="justify-content:center;margin-top:14px">${errN ? `<button class="btn" data-go="learn-fix">🩹 Learning mistakes (${errN})</button>` : ''}<button class="btn gh" data-go="new">🆕 New word set</button></div></div>`;
+    timerI = setInterval(() => { const ms = nextReset() - Date.now(); const t = $('timer'); if (!t || view !== 'learn') return clearInterval(timerI); if (G.learn.day !== dayKey()) { clearInterval(timerI); openGame('learn'); return; } t.textContent = left(ms); }, 1000);
+    return;
+  }
+  if (key === 'learnfix') {
+    const rest = errAppIds().length;
+    el.innerHTML = g.tasks?.length ? `<div class="card empty"><div class="big">${rest ? '💪' : '🏆'}</div><h2>${rest ? 'Round finished' : 'All mistakes fixed!'}</h2>${stats}
+      <p class="muted">Fixed: ${g.fixed || 0}${rest ? ` · still in mistakes: ${rest}` : ''}</p>${rest ? '<button class="btn" data-restart>🔁 Start again</button>' : '<button class="btn gh" data-go="home">Home</button>'}</div>`
+      : `<div class="card empty"><div class="big">🎉</div><h2>No mistakes</h2><p class="muted">Learning words go here when you make a mistake or give up.</p>${rest ? '<button class="btn" data-restart>Start</button>' : '<button class="btn gh" data-go="learn">Go to learning</button>'}</div>`;
+    return;
+  }
+  const pool = myPool(key);
+  if (!g.total || !pool.length) {
+    el.innerHTML = key === 'myfix' ? `<div class="card empty"><div class="big">🎉</div><h2>No mistakes</h2><p class="muted">Your words go here when you make a mistake or give up.</p>${pool.length ? '<button class="btn" data-restart>Start</button>' : '<button class="btn gh" data-go="home">Home</button>'}</div>`
+      : `<div class="card empty"><div class="big">📝</div><h2>No words here yet</h2><p class="muted">Add words to this pack first.</p>${pool.length ? '<button class="btn" data-restart>Start</button>' : `<button class="btn" data-go="dict">Add words</button>`}</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="card empty"><div class="big">🏁</div><h2>Finished!</h2><p class="muted">Every word passed 3 times without mistakes.</p>${stats}
+    <div class="btns" style="justify-content:center"><button class="btn" data-restart>🔁 Play again</button><button class="btn gh" data-go="home">Home</button></div></div>`;
 }
 
-function shakeIt(mode) {
-  const n = document.querySelector(`#v-${mode} .ans`) || document.querySelector(`#v-${mode} .opts`);
+function shakeIt() {
+  const n = document.querySelector('#v-game .ans') || document.querySelector('#v-game .opts');
   if (n) { n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); }
 }
-function markMistake(mode, c) { const x = items(deckOf(mode))[c.id]; if (x) patch(deckOf(mode), c.id, { err: true, miss: (x.miss || 0) + 1 }); }
-function markRight(mode, c) {
-  const x = items(deckOf(mode))[c.id]; if (!x) return;
-  const o = { ok: (x.ok || 0) + (c.wrong ? 0 : 1) };
-  if (mode.endsWith('fix') && !c.wrong) o.err = false;
-  patch(deckOf(mode), c.id, o);
-  if (mode.endsWith('fix') && !c.wrong) toast('👍 Removed from mistakes');
+function onWrong(key) {
+  const g = G[key], c = g.card, x = item(c.src, c.id);
+  if (c.wrong) return;
+  c.wrong = true; g.missed++;
+  if (x) patchItem(c.src, c.id, { err: true, miss: (x.miss || 0) + 1 });
+  if (key === 'learnfix') g.bad[c.id] = 1;
+  if (!isLearn(key)) { g.need[c.id] = 3; g.order[c.id] = myFormats(); }
 }
-function check(mode) {
-  const c = st.cards[mode], p = parts(mode, c), v = $('ans-' + mode).value;
+function onRight(key) {
+  const g = G[key], c = g.card, x = item(c.src, c.id);
+  c.status = 'ok'; g.right++;
+  if (!c.wrong) { if (x) patchItem(c.src, c.id, { ok: (x.ok || 0) + 1 }); if (!isLearn(key)) g.need[c.id]--; }
+}
+function check(key) {
+  const c = G[key].card, p = parts(c), v = $('ans').value;
   c.val = v;
-  if (!norm(v)) { shakeIt(mode); return; }
-  if (alts(p.a).includes(norm(v)) || norm(v) === norm(p.a)) {
-    c.status = 'ok'; c.right++; markRight(mode, c); c.wrong = false; renderGame(mode);
-  } else {
-    if (!c.wrong) c.missed++;
-    markMistake(mode, c);
-    c.wrong = true; renderGame(mode); shakeIt(mode);
-    getHint(mode);
-  }
-  snap();
+  if (!norm(v)) { shakeIt(); return; }
+  if (alts(p.a).includes(norm(v)) || norm(v) === norm(p.a)) { onRight(key); renderGame(key); }
+  else { onWrong(key); renderGame(key); shakeIt(); getHint(key); }
+  saveG();
 }
-function choose(mode, i) {
-  const c = st.cards[mode], p = parts(mode, c);
+function choose(key, i) {
+  const c = G[key].card, p = parts(c);
   if (c.picks.includes(i)) return;
   c.picks.push(i);
-  if (norm(c.opts[i]) === norm(p.a)) {
-    c.status = 'ok'; c.right++; markRight(mode, c); renderGame(mode);
-    if (c.kind === 'listen') say(p.x.w, p.ql);
-  } else {
-    if (!c.wrong) c.missed++;
-    markMistake(mode, c);
-    c.wrong = true; renderGame(mode); shakeIt(mode);
-  }
-  snap();
+  if (norm(c.opts[i]) === norm(p.a)) { onRight(key); renderGame(key); if (c.f === 'listen') say(p.x.w, p.ql); }
+  else { onWrong(key); renderGame(key); shakeIt(); }
+  saveG();
 }
-function giveUp(mode) {
-  const c = st.cards[mode];
-  if (!c.wrong) c.missed++;
-  markMistake(mode, c);
-  c.status = 'gave'; renderGame(mode); snap();
+function giveUp(key) { onWrong(key); G[key].card.status = 'gave'; renderGame(key); saveG(); }
+function next(key) {
+  const g = G[key];
+  if (isLearn(key)) g.pos++;
+  makeCard(key); renderGame(key);
+  const c = g.card; if (c && c.f === 'listen') { const p = parts(c); say(p.q, p.ql); }
 }
 
-/* ---------- hints ---------- */
+/* ---------- hints (English) ---------- */
 const withTimeout = (url, ms = 7000) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, { signal: c.signal }).finally(() => clearTimeout(t)); };
 const plain = h => new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
 const sentences = (t, n) => (t.match(/[^.!?]+[.!?]+/g) || [t]).slice(0, n).join(' ').trim();
@@ -487,66 +608,75 @@ async function wiktionary(word, lang) {
   }
   return out;
 }
-async function wikipedia(word, lang) {
-  const host = `https://${lang.slice(0, 2)}.wikipedia.org`;
-  const r = await withTimeout(host + '/api/rest_v1/page/summary/' + encodeURIComponent(word.replace(/ /g, '_')));
+async function wikipedia(word) {
+  const r = await withTimeout('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(word.replace(/ /g, '_')));
   if (!r.ok) return [];
   const j = await r.json();
   if (j.type === 'disambiguation' || !j.extract) return [];
-  return [{ text: sentences(j.extract, 2), src: [{ url: j.content_urls?.desktop?.page || host, title: 'Wikipedia' }] }];
+  return [{ text: sentences(j.extract, 2), src: [{ url: j.content_urls?.desktop?.page || 'https://en.wikipedia.org', title: 'Wikipedia' }] }];
 }
-function localHints(mode, c) {
-  const x = items(deckOf(mode))[c.id], out = [];
+const hdir = c => c.f === 'tw' ? 'tw' : 'wt';
+function localHints(c) {
+  const x = item(c.src, c.id), out = [];
   if (x.ex) out.push({ text: 'Example: ' + maskAnswer(maskAnswer(x.ex, x.w), x.t) });
-  return out.concat((x.hints || []).filter(h => h.dir === c.dir));
+  return out.concat((x.hints || []).filter(h => h.dir === hdir(c)));
 }
-function letterHint(mode, c) {
-  const f = first(parts(mode, c).a); c.letter = true;
-  c.hints.push({ text: `Starts with “${f[0]}”, ${f.length} letters in total.` });
-}
-async function getHint(mode) {
-  const c = st.cards[mode], deck = deckOf(mode), id = c.id, x = items(deck)[id]; if (!x || c.hintBusy) return;
-  let loc = localHints(mode, c);
-  if (c.hi < loc.length) { c.hints.push(loc[c.hi++]); renderGame(mode); return; }
-  if (!navigator.onLine || x.hintsDone?.[c.dir]) {
-    if (!c.letter) letterHint(mode, c); else toast(navigator.onLine ? 'No more hints 🙂' : 'No more hints while offline');
-    renderGame(mode); return;
+function letterHint(c) { const f = first(parts(c).a); c.letter = true; c.hints.push({ text: `Starts with “${f[0]}”, ${f.length} letters in total.` }); }
+async function getHint(key) {
+  const c = G[key].card; if (!c || c.hintBusy) return;
+  const x = item(c.src, c.id); if (!x) return;
+  let loc = localHints(c);
+  if (c.hi < loc.length) { c.hints.push(loc[c.hi++]); renderGame(key); return; }
+  if (!navigator.onLine || x.hintsDone?.[hdir(c)]) {
+    if (!c.letter) letterHint(c); else toast(navigator.onLine ? 'No more hints 🙂' : 'No more hints while offline');
+    renderGame(key); return;
   }
-  c.hintBusy = true; renderGame(mode);
-  const [lw, lt] = langsOf(deck), fw = first(x.w), ft = first(x.t);
-  let found = [];
+  c.hintBusy = true; renderGame(key);
+  const [lw, lt] = langsOf(c.src), fw = first(x.w), ft = first(x.t);
   const jobs = [() => wiktionary(fw, lw)];
-  if (!defMode(mode) && lt.slice(0, 2) !== 'en') jobs.push(() => wiktionary(ft, lt));
-  if (lw.startsWith('en')) jobs.push(() => wikipedia(fw, 'en'));
-  else if (lt.startsWith('en') && !defMode(mode)) jobs.push(() => wikipedia(ft, 'en'));
+  if (!defMode(c) && !lt.startsWith('en')) jobs.push(() => wiktionary(ft, lt));
+  if (lw.startsWith('en')) jobs.push(() => wikipedia(fw)); else if (lt.startsWith('en') && !defMode(c)) jobs.push(() => wikipedia(ft));
+  let found = [];
   for (const j of jobs) { try { found.push(...await j()); } catch {} }
   const seenT = new Set();
-  found = found.map(h => ({ ...h, text: maskAnswer(maskAnswer(h.text, x.w), x.t), dir: c.dir }))
+  found = found.map(h => ({ ...h, text: maskAnswer(maskAnswer(h.text, x.w), x.t), dir: hdir(c) }))
     .filter(h => h.text.replace(/•••/g, '').trim().length > 8 && !seenT.has(h.text) && seenT.add(h.text));
-  const cur = items(deck)[id];
-  if (cur) patch(deck, id, { hints: [...(cur.hints || []).filter(h => h.dir !== c.dir), ...found].slice(-12), hintsDone: { ...(cur.hintsDone || {}), [c.dir]: true } });
-  if (st.cards[mode].id !== id) return;
+  const store = c.src === 'my' ? words : app.words, cur = store[c.id];
+  if (cur) patchItem(c.src, c.id, { hints: [...(cur.hints || []).filter(h => h.dir !== hdir(c)), ...found].slice(-12), hintsDone: { ...(cur.hintsDone || {}), [hdir(c)]: true } });
   c.hintBusy = false;
-  loc = localHints(mode, c);
-  if (c.hi < loc.length) c.hints.push(loc[c.hi++]); else if (!c.letter) letterHint(mode, c);
-  renderGame(mode);
+  if (G[key].card !== c) return;
+  loc = localHints(c);
+  if (c.hi < loc.length) c.hints.push(loc[c.hi++]); else if (!c.letter) letterHint(c);
+  if (view === gameView(key)) renderGame(key);
 }
 
-for (const mode of MODES) {
-  const el = $('v-' + mode);
-  el.addEventListener('submit', e => { e.preventDefault(); if (st.cards[mode].status === 'ask') check(mode); });
-  el.addEventListener('input', e => { if (e.target.id === 'ans-' + mode) st.cards[mode].val = e.target.value; });
-  el.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const c = st.cards[mode];
-    if (b.dataset.go) return go(b.dataset.go);
-    if (b.hasAttribute('data-next')) { nextCard(mode); renderGame(mode); if (c.kind === 'listen' && c.id) { const p = parts(mode, c); say(p.q, p.ql); } return; }
-    if (b.dataset.opt != null) return choose(mode, +b.dataset.opt);
-    if (b.hasAttribute('data-give')) return giveUp(mode);
-    if (b.hasAttribute('data-hint')) return getHint(mode);
-    if (b.dataset.say) { const p = parts(mode, c); if (b.dataset.say === 'q') say(p.q, p.ql); else if (c.kind === 'listen') say(p.x.w, p.ql); else say(p.a, p.al); }
-  });
+let curKey = null;
+const gameView = key => key === 'learn' ? 'learn' : key === 'learnfix' ? 'learn-fix' : key === 'myfix' ? 'my-fix' : key === 'my:all' ? 'play-all' : 'play-' + key.slice(3);
+function keyOfView(v) {
+  if (v === 'learn') return 'learn'; if (v === 'learn-fix') return 'learnfix'; if (v === 'my-fix') return 'myfix'; if (v === 'play-all') return 'my:all';
+  if (v.startsWith('play-') && packs[v.slice(5)]) return 'my:' + v.slice(5);
+  return null;
 }
+function openGame(key, restart) {
+  curKey = key;
+  if (key === 'learn') ensureLearn(); else if (key === 'learnfix') ensureLearnFix(restart); else ensureMy(key, restart);
+  renderGame(key);
+  const c = G[key].card; if (c && c.f === 'listen' && c.status === 'ask') { const p = parts(c); say(p.q, p.ql); }
+}
+$('v-game').addEventListener('submit', e => { e.preventDefault(); if (G[curKey]?.card?.status === 'ask') check(curKey); });
+$('v-game').addEventListener('input', e => { if (e.target.id === 'ans' && G[curKey]?.card) G[curKey].card.val = e.target.value; });
+$('v-game').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const key = curKey, c = G[key]?.card;
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.hasAttribute('data-restart')) return openGame(key, true);
+  if (!c) return;
+  if (b.hasAttribute('data-next')) return next(key);
+  if (b.dataset.opt != null) return choose(key, +b.dataset.opt);
+  if (b.hasAttribute('data-give')) return giveUp(key);
+  if (b.hasAttribute('data-hint')) return getHint(key);
+  if (b.dataset.say) { const p = parts(c); if (b.dataset.say === 'q') say(p.q, p.ql); else if (c.f === 'listen') say(p.x.w, p.ql); else say(p.a, p.al); }
+});
 
 /* ---------- new word set ---------- */
 let newCand = null;
@@ -559,12 +689,11 @@ async function candidate() {
 }
 async function renderNew() {
   const el = $('v-new');
-  const learning = Object.values(app.words).filter(v => v.s === 'learn').length;
   const seg = `<div class="seg l6" style="margin-bottom:10px" role="group" aria-label="Difficulty level">${LEVELS.map(l => `<button type="button" data-level="${l}" aria-pressed="${l === app.level}">${l}</button>`).join('')}</div>`;
-  const top = seg + `<div class="quota"><span>Level <b>${app.level}</b> · learning ${learning}</span><span>Left to pick today: <b>${Math.max(0, app.quota)}</b></span></div>`;
+  const top = seg + `<div class="quota"><span>Level <b>${app.level}</b> · learning ${learningIds().length}</span><span>Left to pick today: <b>${Math.max(0, app.quota)}</b></span></div>`;
   if (app.quota <= 0) {
-    el.innerHTML = top + `<div class="card empty"><div class="big">✅</div><h2>Today’s set is ready</h2><p class="muted">${set.perDay} more words tomorrow. Meanwhile, practise the ones you picked.</p>
-      <div class="btns" style="justify-content:center"><button class="btn" data-go="app-quiz">🎯 Practise</button><button class="btn gh" data-more>➕ Take ${set.perDay} more</button></div></div>`;
+    el.innerHTML = top + `<div class="card empty"><div class="big">✅</div><h2>Today’s set is ready</h2><p class="muted">${set.perDay} more words after 08:00 Moscow time. Meanwhile, practise the ones you picked.</p>
+      <div class="btns" style="justify-content:center"><button class="btn" data-go="learn">🎯 Practise</button><button class="btn gh" data-more>➕ Take ${set.perDay} more</button></div></div>`;
     return;
   }
   newCand = await candidate();
@@ -596,49 +725,102 @@ $('v-new').addEventListener('click', e => {
     const k = akey(newCand.w), prev = app.words[k] || {};
     app.words[k] = { ...prev, w: newCand.w, t: newCand.t, d: newCand.d, e: newCand.e, ex: newCand.ex, exT: newCand.exT, lvl: newCand.lvl, s: b.dataset.c, at: Date.now() };
     if (b.dataset.c === 'learn') { app.quota--; toast('✅ ' + newCand.w + ' — added to learning'); }
-    newCand = null;
-    saveApp(); renderNew();
+    newCand = null; saveApp(); renderNew();
   }
 });
 
 /* ---------- home ---------- */
+function learnBadge() {
+  const g = G.learn;
+  if (!learningIds().length) return ['0', false];
+  if (g && g.day === dayKey() && g.pos >= g.tasks.length && !learningIds().some(i => !g.tasks.some(t => t.id === i))) return ['⏳ ' + leftShort(nextReset() - Date.now()), false];
+  const tot = g && g.day === dayKey() ? g.tasks.length - g.pos : learningIds().length * 6;
+  return [String(Math.max(0, tot)), true];
+}
 function renderHome() {
-  const myN = Object.keys(words).length, myE = pool('my-fix').length, apN = pool('app-quiz').length, apE = pool('app-fix').length;
-  const T = (g, ico, t, d, n, hi) => `<button class="card task" data-go="${g}"><span class="ico">${ico}</span><span><b>${t}</b><span>${d}</span></span>${n != null ? `<span class="badge ${hi ? '' : 'z'}">${n}</span>` : '<span></span>'}</button>`;
+  const T = (g, ico, t, d, n, hi) => `<button class="card task" data-go="${g}"><span class="ico">${ico}</span><span><b>${esc(t)}</b><span>${d}</span></span>${n != null ? `<span class="badge ${hi ? '' : 'z'}">${esc(n)}</span>` : '<span></span>'}</button>`;
+  const lb = learnBadge(), le = errAppIds().length, myE = Object.values(words).filter(w => w.err).length;
+  const pk = packOrder().map(pid => { const n = myPool('my:' + pid).length; return T('play-' + pid, '🎒', packs[pid].name, `${n} word${n === 1 ? '' : 's'} · tap to play`, n, false); }).join('');
   $('homeTasks').innerHTML = `<div class="sec">📚 Suggested words · level ${app.level}</div><div class="tasks">
-    ${T('new', '🆕', 'New word set', app.quota > 0 ? `Pick today’s words: ${app.quota} left` : 'Done for today — new words tomorrow', Math.max(0, app.quota), app.quota > 0)}
-    ${T('app-quiz', '🎯', 'Learning', 'Quiz on the words you picked', apN, false)}
-    ${T('app-fix', '🩹', 'Learning mistakes', 'Only words you got wrong', apE, apE > 0)}
-    </div><div class="sec">✍️ My words</div><div class="tasks">
-    ${T('my-quiz', '✍️', 'My words', 'Quiz on the words you added', myN, false)}
+    ${T('new', '🆕', 'New word set', app.quota > 0 ? `Pick today’s words: ${app.quota} left` : 'Done for today — new words at 08:00 MSK', Math.max(0, app.quota), app.quota > 0)}
+    ${T('learn', '🎯', 'Learning', 'Today’s round: every word in every format, twice', lb[0], lb[1])}
+    ${T('learn-fix', '🩹', 'Learning mistakes', 'Words you got wrong, every format twice', le, le > 0)}
+    </div><div class="sec">✍️ My words · packs</div><div class="tasks">${pk}
+    <button class="card task" data-go="dict" data-newpack><span class="ico">➕</span><span><b>New pack</b><span>Group your words and give the pack a name</span></span><span></span></button>
+    ${T('play-all', '🗂️', 'All my words', 'Every word from all your packs', Object.keys(words).length, false)}
     ${T('my-fix', '🔁', 'My mistakes', 'Fix mistakes in your own words', myE, myE > 0)}
-    ${T('dict', '📖', 'My dictionary', 'Add, edit and find words', null)}
+    ${T('dict', '📖', 'Words & packs', 'Add, edit, move and find words', null)}
     </div><div class="sec">📊 Stats</div><div class="tasks">
     ${T('progress', '📊', 'Progress', 'Words by level and what you have learned', null)}
     </div>`;
 }
-$('homeTasks').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+$('homeTasks').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.hasAttribute('data-newpack')) openNewPack = true; go(b.dataset.go); });
 let found = [];
 function renderSearch() {
   const q = norm($('q').value), r = $('res');
   if (!q) { r.hidden = true; return; }
   found = [];
-  for (const x of Object.values(words)) if (norm(x.w).includes(q) || norm(x.t).includes(q)) found.push({ x, src: 'mine', lang: set.lgW });
+  for (const x of Object.values(words)) if (norm(x.w).includes(q) || norm(x.t).includes(q)) found.push({ x, src: packs[x.pack]?.name || 'mine', lang: set.lgW, mine: true });
   for (const l of LEVELS) for (const e of LISTS[l] || []) if (norm(e.w).includes(q) || norm(e.t).includes(q) || norm(e.d).includes(q)) found.push({ x: { ...e, ...(app.words[akey(e.w)] || {}) }, src: l, lang: 'en-US' });
   r.hidden = false;
-  r.innerHTML = found.length ? found.slice(0, 40).map((o, i) => `<div class="row"><div><div class="w">${esc(o.x.e || '')} ${esc(o.x.w)}<span class="tag ${o.x.s === 'learn' ? 'l' : ''}">${esc(o.src)}${o.x.s === 'learn' ? ' · learning' : o.x.s === 'known' ? ' · known' : ''}</span></div><div class="t">${esc(o.src !== 'mine' && EN() ? o.x.d || o.x.t : o.x.t)}</div></div>
+  r.innerHTML = found.length ? found.slice(0, 40).map((o, i) => `<div class="row"><div><div class="w">${esc(o.x.e || '')} ${esc(o.x.w)}<span class="tag ${o.x.s === 'learn' ? 'l' : ''}">${esc(o.src)}${o.x.s === 'learn' ? ' · learning' : o.x.s === 'known' ? ' · known' : ''}</span></div><div class="t">${esc(!o.mine && EN() ? o.x.d || o.x.t : o.x.t)}</div></div>
     <div class="acts"><button class="ib" data-i="${i}" aria-label="Play">${IC.spk}</button></div></div>`).join('') : '<p class="muted" style="padding:10px 14px;margin:0">Nothing found</p>';
 }
 $('res').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const o = found[+b.dataset.i]; if (o) say(o.x.w, o.lang); } });
-$('q').addEventListener('input', async () => { renderSearch(); if (LEVELS.some(l => !LISTS[l])) { await Promise.all(LEVELS.map(loadLevel)); renderSearch(); } });
+$('q').addEventListener('input', renderSearch);
 
-/* ---------- my dictionary ---------- */
-let editing = null;
+/* ---------- words & packs ---------- */
+let curPack = packOrder()[0], editing = null, openNewPack = false, delArm = false;
+function renderDict() {
+  if (!packs[curPack]) curPack = packOrder()[0];
+  $('chips').innerHTML = packOrder().map(pid => `<button class="chip" data-p="${esc(pid)}" aria-pressed="${pid === curPack}">🎒 ${esc(packs[pid].name)} · ${myPool('my:' + pid).length}</button>`).join('') + '<button class="chip add" data-p="+">➕ New pack</button>';
+  $('newPack').hidden = !openNewPack;
+  if (openNewPack) setTimeout(() => $('packName').focus(), 0);
+  delArm = false;
+  renderPackHead();
+  renderList();
+}
+function renderPackHead() {
+  const n = myPool('my:' + curPack).length;
+  $('phead').innerHTML = `<h2 id="pname">🎒 ${esc(packs[curPack].name)}</h2>
+    <button class="btn sm" data-pa="play" ${n ? '' : 'disabled'}>▶ Play</button>
+    <button class="btn sm gh" data-pa="rename">Rename</button>
+    ${packOrder().length > 1 ? `<button class="btn sm red" data-pa="delete">${delArm ? `Tap again: delete pack and ${n} words` : 'Delete'}</button>` : ''}`;
+}
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return;
+  if (b.dataset.p === '+') { openNewPack = true; renderDict(); return; }
+  curPack = b.dataset.p; openNewPack = false; editing = null; $('dq').value = ''; renderDict();
+});
+$('packForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('packName').value.trim(); if (!name) { toast('Give the pack a name'); return; }
+  const id = newId('p'); packs[id] = { name, created: Date.now() }; savePacks();
+  curPack = id; openNewPack = false; $('packName').value = ''; renderDict(); toast('🎒 Pack “' + name + '” created');
+});
+$('packCancel').addEventListener('click', () => { openNewPack = false; renderDict(); });
+$('phead').addEventListener('click', e => {
+  const b = e.target.closest('[data-pa]'); if (!b) return;
+  const a = b.dataset.pa;
+  if (a === 'play') return go('play-' + curPack);
+  if (a === 'rename') {
+    $('pname').outerHTML = `<form id="renForm" style="display:flex;gap:8px;flex:1 1 100%"><input id="renIn" value="${esc(packs[curPack].name)}" maxlength="40" aria-label="Pack name"><button class="btn sm">Save</button></form>`;
+    $('renIn').focus();
+    $('renForm').addEventListener('submit', ev => { ev.preventDefault(); const v = $('renIn').value.trim(); if (v) { packs[curPack].name = v; savePacks(); } renderDict(); });
+    return;
+  }
+  if (a === 'delete') {
+    if (!delArm) { delArm = true; renderPackHead(); return; }
+    for (const id of myPool('my:' + curPack)) delete words[id];
+    delete G['my:' + curPack]; delete packs[curPack]; savePacks(); saveWords(); saveG();
+    curPack = packOrder()[0]; toast('Pack deleted'); renderDict();
+  }
+});
 function renderList() {
   if (editing && words[editing]) return;
   editing = null;
   const q = norm($('dq').value);
-  const rows = Object.entries(words).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).filter(([, x]) => !q || norm(x.w).includes(q) || norm(x.t).includes(q));
+  const rows = Object.entries(words).filter(([, x]) => x.pack === curPack).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).filter(([, x]) => !q || norm(x.w).includes(q) || norm(x.t).includes(q));
   $('list').innerHTML = rows.length ? rows.map(([id, x]) => `
     <div class="row" data-id="${esc(id)}">
       <div><div class="w">${esc(x.e || '')} ${esc(x.w)}${x.err ? '<span class="tag e">mistake</span>' : ''}${x.ok >= 3 ? '<span class="tag l">learned</span>' : ''}</div><div class="t">${esc(x.t)}</div></div>
@@ -647,7 +829,7 @@ function renderList() {
         <button class="ib" data-a="edit" aria-label="Edit">${IC.edit}</button>
         <button class="ib" data-a="del" aria-label="Delete">${IC.del}</button>
       </div>
-    </div>`).join('') : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Nothing found' : 'Empty for now. Add your first word above.'}</p>`;
+    </div>`).join('') : `<p class="muted" style="padding:12px 14px;margin:0">${q ? 'Nothing found' : 'This pack is empty. Add words above.'}</p>`;
 }
 $('dq').addEventListener('input', renderList);
 $('list').addEventListener('click', e => {
@@ -655,20 +837,20 @@ $('list').addEventListener('click', e => {
   const row = b.closest('.row'), id = row.dataset.id, x = words[id]; if (!x) return;
   const a = b.dataset.a;
   if (a === 'say') say(x.w, set.lgW);
-  if (a === 'del') { delete words[id]; saveWords(); refresh(); toast('Word deleted'); }
+  if (a === 'del') { delete words[id]; saveWords(); renderDict(); toast('Word deleted'); }
   if (a === 'edit') {
     editing = id;
     row.style.gridTemplateColumns = 'minmax(0,1fr)';
     row.innerHTML = `<div class="two"><input id="ew" value="${esc(x.w)}" aria-label="Word"><input id="et" value="${esc(x.t)}" aria-label="Translation"></div>
-      <input id="ee" value="${esc(x.e || '')}" aria-label="Emoji" placeholder="Emoji">
+      <div class="two"><input id="ee" value="${esc(x.e || '')}" aria-label="Emoji" placeholder="Emoji"><select id="ep" aria-label="Pack">${packOrder().map(pid => `<option value="${esc(pid)}" ${pid === x.pack ? 'selected' : ''}>🎒 ${esc(packs[pid].name)}</option>`).join('')}</select></div>
       <div class="btns"><button class="btn" data-a="save">Save</button><button class="btn gh" data-a="cancel">Cancel</button></div>`;
     $('ew').focus();
   }
   if (a === 'save') {
-    const w = $('ew').value.trim(), t = $('et').value.trim(), em = $('ee').value.trim();
+    const w = $('ew').value.trim(), t = $('et').value.trim(), em = $('ee').value.trim(), pk = $('ep').value;
     editing = null;
-    if (w && t) { words[id] = { ...x, w, t, e: em, ...(w !== x.w || t !== x.t ? { hints: [], hintsDone: {} } : {}) }; saveWords(); }
-    refresh();
+    if (w && t) { words[id] = { ...x, w, t, e: em, pack: pk, ...(w !== x.w || t !== x.t ? { hints: [], hintsDone: {} } : {}) }; saveWords(); if (pk !== x.pack) toast('Moved to “' + packs[pk].name + '”'); }
+    renderDict();
   }
   if (a === 'cancel') { editing = null; renderList(); }
 });
@@ -676,17 +858,17 @@ $('addForm').addEventListener('submit', e => {
   e.preventDefault();
   const w = $('inW').value.trim(), t = $('inT').value.trim(), em = $('inE').value.trim();
   if (!w || !t) { toast('Both a word and a translation are needed'); return; }
-  words[newId()] = { w, t, e: em, err: false, miss: 0, ok: 0, created: Date.now(), hints: [] };
-  saveWords(); refresh(); toast('➕ ' + w);
+  words[newId('w')] = { w, t, e: em, pack: curPack, err: false, miss: 0, ok: 0, created: Date.now(), hints: [] };
+  saveWords(); renderDict(); toast('➕ ' + w);
   $('inW').value = ''; $('inT').value = ''; $('inE').value = ''; $('inW').focus();
 });
 $('bulkBtn').addEventListener('click', () => {
   let n = 0;
   for (const line of $('bulk').value.split('\n')) {
     const m = line.split(/\t|\s+[-–—=]\s+|\s*=\s*/);
-    if (m.length >= 2 && m[0].trim() && m.slice(1).join(' ').trim()) { words[newId() + n] = { w: m[0].trim(), t: m.slice(1).join(' ').trim(), err: false, miss: 0, ok: 0, created: Date.now() + n, hints: [] }; n++; }
+    if (m.length >= 2 && m[0].trim() && m.slice(1).join(' ').trim()) { words[newId('w') + n] = { w: m[0].trim(), t: m.slice(1).join(' ').trim(), pack: curPack, err: false, miss: 0, ok: 0, created: Date.now() + n, hints: [] }; n++; }
   }
-  saveWords(); refresh();
+  saveWords(); renderDict();
   toast(n ? `Words added: ${n}` : 'No “word - translation” pairs found');
   if (n) $('bulk').value = '';
 });
@@ -696,7 +878,6 @@ let progQ = '';
 async function renderProgress() {
   await Promise.all(LEVELS.map(loadLevel));
   if (view !== 'progress') return;
-  const el = $('v-progress');
   const lvRows = LEVELS.map(l => {
     const list = LISTS[l] || [], total = list.length;
     let learned = 0, known = 0;
@@ -704,13 +885,13 @@ async function renderProgress() {
     const rest = total - learned - known, p1 = total ? learned / total * 100 : 0, p2 = total ? known / total * 100 : 0;
     return `<div class="lv"><div class="lvb" style="color:${LVCOL[l]}">${l}</div><div class="bar"><i class="b1" style="width:${p1}%"></i><i class="b2" style="width:${p2}%"></i><span>${learned}/${known}/${rest}</span></div></div>`;
   }).join('');
-  const my = Object.values(words), learn = Object.values(app.words).filter(v => v.s === 'learn');
-  el.innerHTML = `<div class="card" style="padding:10px 0 12px">
+  const my = Object.values(words), learn = learningIds();
+  $('v-progress').innerHTML = `<div class="card" style="padding:10px 0 12px">
       <div class="legend">Words by level:<br><b>learned</b> / known / left</div>${lvRows}</div>
     <div class="sec">✍️ My words</div>
     <div class="card stats"><div><b>${my.length}</b><span>total</span></div><div><b>${my.filter(x => x.ok >= 3).length}</b><span>learned</span></div><div><b>${my.filter(x => x.err).length}</b><span>mistakes</span></div></div>
     <div class="sec">🎯 Words I’m learning · ${learn.length}</div>
-    <div class="card search">${SEARCH_IC}<input id="pq" type="search" placeholder="Search learning words" autocomplete="off" aria-label="Search learning words" value="${esc(progQ)}"></div>
+    <div class="card search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" type="search" placeholder="Search learning words" autocomplete="off" aria-label="Search learning words" value="${esc(progQ)}"></div>
     <div class="card res" id="plist"></div>
     <p class="muted" style="text-align:center">A word counts as learned after 3 correct first-try answers.</p>`;
   renderLearnList();
@@ -735,17 +916,18 @@ function renderLevelSeg() { $('lvlSeg').innerHTML = LEVELS.map(l => `<button typ
 $('lvlSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { app.level = b.dataset.l; saveApp(); renderLevelSeg(); loadLevel(app.level); toast('Level ' + app.level); } });
 
 /* ---------- export / import ---------- */
-const dump = () => JSON.stringify({ app: 'moi-slova', v: 2, words, appData: app });
+const dump = () => JSON.stringify({ app: 'moi-slova', v: 3, words, packs, appData: app });
 function importText(txt) {
   let j; try { j = JSON.parse(txt.trim()); } catch { toast('Could not read the code'); return; }
   let n = 0;
+  if (j.packs) for (const [k, v] of Object.entries(j.packs)) if (v && typeof v.name === 'string') packs[k] = { ...(packs[k] || {}), ...v };
   const w = j.app === 'moi-slova' ? (j.words || {}) : (j.words || j);
   for (const [k, v] of Object.entries(w)) if (v && typeof v.w === 'string' && typeof v.t === 'string') { words[k] = { ...(words[k] || {}), ...v }; n++; }
   if (j.appData?.words) {
-    for (const [k, v] of Object.entries(j.appData.words)) if (v && typeof v.w === 'string') { app.words[k] = { ...(app.words[k] || {}), ...v }; n++; }
+    for (const [k, v] of Object.entries(j.appData.words)) if (v && typeof v.w === 'string' && LEVELS.includes(v.lvl)) { app.words[k] = { ...(app.words[k] || {}), ...v }; n++; }
     if (LEVELS.includes(j.appData.level)) app.level = j.appData.level;
   }
-  saveWords(); saveApp(); refresh(); renderLevelSeg();
+  ensurePacks(); saveApp(); renderLevelSeg();
   toast(n ? `Words imported: ${n}` : 'No words in the code');
 }
 $('expCopy').addEventListener('click', async () => {
@@ -753,7 +935,7 @@ $('expCopy').addEventListener('click', async () => {
   catch { $('impText').value = dump(); $('impText').select(); toast('Copy the code from the box below'); }
 });
 $('expFile').addEventListener('click', async () => {
-  const name = 'my-words-' + today() + '.json';
+  const name = 'my-words-' + dayKey() + '.json';
   const file = new File([dump()], name, { type: 'application/json' });
   try { if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'My Words' }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -762,36 +944,36 @@ $('impFile').addEventListener('change', async e => { const f = e.target.files[0]
 $('impBtn').addEventListener('click', () => { if ($('impText').value.trim()) { importText($('impText').value); $('impText').value = ''; } });
 
 /* ---------- routing ---------- */
-const VIEW_TITLES = { home: 'My Words', new: '🆕 New word set', dict: '📖 My dictionary', progress: '📊 Progress', settings: '⚙️ Settings', ...TITLES };
+const VIEW_TITLES = { home: 'My Words', new: '🆕 New word set', dict: '📖 Words & packs', progress: '📊 Progress', settings: '⚙️ Settings' };
 let view = 'home';
 function go(v) { location.hash = v === 'home' ? '' : v; }
 function route() {
   const h = location.hash.slice(1);
-  view = VIEW_TITLES[h] ? h : 'home';
-  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + view;
-  $('title').textContent = VIEW_TITLES[view];
+  const gk = keyOfView(h);
+  view = VIEW_TITLES[h] ? h : gk ? h : 'home';
+  clearInterval(timerI);
+  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + (gk ? 'game' : view);
+  $('title').textContent = gk ? gameTitle(gk) : VIEW_TITLES[view];
   $('back').hidden = view === 'home';
   $('gear').hidden = view === 'settings';
-  if (view === 'home') renderHome();
-  else if (view === 'new') { rollDay(); renderNew(); }
-  else if (view === 'dict') renderList();
+  rollDay();
+  if (gk) openGame(gk);
+  else if (view === 'home') renderHome();
+  else if (view === 'new') renderNew();
+  else if (view === 'dict') { if (packs[h2pack]) curPack = h2pack; renderDict(); }
   else if (view === 'progress') renderProgress();
-  else if (view === 'settings') { applyTheme(); renderLevelSeg(); }
-  else { renderGame(view); const c = st.cards[view]; if (c.kind === 'listen' && c.status === 'ask' && c.id) { const p = parts(view, c); say(p.q, p.ql); } }
+  else if (view === 'settings') { applyTheme(); renderLevelSeg(); renderMeanSeg(); }
   scrollTo(0, 0);
 }
-function refresh() {
-  if (view === 'home') renderHome();
-  if (view === 'dict') renderList();
-}
+let h2pack = null;
 addEventListener('hashchange', route);
 $('back').addEventListener('click', () => go('home'));
 $('gear').addEventListener('click', () => go('settings'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { rollDay(); if (view === 'home') renderHome(); } });
+setInterval(() => { if (view === 'home' && !document.hidden) renderHome(); }, 60000);
 
 applyTheme();
-loadLevel(app.level);
-route();
+Promise.all(LEVELS.map(loadLevel)).finally(route);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
